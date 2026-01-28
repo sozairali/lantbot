@@ -1,0 +1,56 @@
+# LantBot Configuration
+
+# Data sources - Add YouTube video URLs here
+youtube_sources:
+  # - "https://www.youtube.com/watch?v=VqmWey40G7I"  # Had transcript issues
+  - "https://www.youtube.com/watch?v=23kgCod5u4U"
+  - "https://www.youtube.com/watch?v=PduuTPOukvQ"
+  - "https://www.youtube.com/watch?v=BbZW959-8rM"
+  - "https://www.youtube.com/watch?v=zwLuq23Rqy8"
+  - "https://www.youtube.com/watch?v=k5UABq1Zi3M"
+  - "https://www.youtube.com/watch?v=J7vAZyNw2Fk"
+  - "https://www.youtube.com/watch?v=SNLYEI1rwp4"
+  - "https://www.youtube.com/watch?v=F8xNVLVACEQ"
+  - "https://www.youtube.com/watch?v=hqddV3mRy5k"
+  - "https://www.youtube.com/watch?v=EiXcRgHEZhw"
+  - "https://www.youtube.com/watch?v=sQ4wFopwBH0"
+  - "https://www.youtube.com/watch?v=3kaxTKNQxeA"
+  - "https://www.youtube.com/watch?v=nUeikupfGds"
+  - "https://www.youtube.com/watch?v=7Y8E3O3-i9o"
+  - "https://www.youtube.com/watch?v=__olAX7Kp9I"
+  - "https://www.youtube.com/watch?v=UqFRxdu3FII"
+  - "https://www.youtube.com/watch?v=kveSv7fnKwA"
+  - "https://www.youtube.com/watch?v=LxxWaqMRNFQ"
+  - "https://www.youtube.com/watch?v=ct-lWyNEdFY"
+  - "https://www.youtube.com/watch?v=bMmunZDPJz4"
+  - "https://www.youtube.com/watch?v=JqrSH-6RPJs"
+  - "https://www.youtube.com/watch?v=dwjPSNB0wLA"
+  - "https://www.youtube.com/watch?v=-Sqijcyj118"
+  - "https://www.youtube.com/watch?v=7P8AYotJmng"
+  - "https://www.youtube.com/watch?v=DFDjNlZ3BwU"
+  - "https://www.youtube.com/watch?v=f3L33q1fnzc"
+  - "https://www.youtube.com/watch?v=O8kaMY66K2Y"
+  - "https://www.youtube.com/watch?v=QJ0D_Cf3OCI"
+  - "https://www.youtube.com/watch?v=Bx8CFKx5XFc"
+  - "https://www.youtube.com/watch?v=XODXkEm3y60"
+  - "https://www.youtube.com/watch?v=qOZegzv38Ys"
+
+
+# Fine-tuning parameters (for reference/documentation)
+fine_tuning:
+  platform: "tinker"  # https://thinkingmachines.ai/tinker/
+  # model_base: ""
+  # epochs: 3
+  # learning_rate: 0.0001
+
+# Web demo settings
+web_demo:
+  host: "127.0.0.1"
+  port: 5000
+  debug: true
+
+# Evaluation prompts - Examples to test the model
+evaluation_prompts:
+  - "What are your thoughts on development economics?"
+  - "How do you view the role of education in development?"
+  - "What's wrong with randomized controlled trials in development?"

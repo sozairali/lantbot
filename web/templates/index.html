@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LantBot - Chat with Lant Pritchett</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
+</head>
+<body class="bg-gray-50 min-h-screen flex flex-col">
+    <!-- Header -->
+    <header class="bg-white border-b border-gray-200 px-4 py-4">
+        <div class="max-w-3xl mx-auto">
+            <h1 class="text-xl font-semibold text-gray-800">LantBot</h1>
+            <p class="text-sm text-gray-500">Chat with an AI trained on Lant Pritchett's lectures and ideas</p>
+        </div>
+    </header>
+
+    <!-- Chat Container -->
+    <main class="flex-1 overflow-hidden flex flex-col max-w-3xl mx-auto w-full">
+        <!-- Messages Area -->
+        <div id="chat-messages" class="flex-1 overflow-y-auto p-4 space-y-4">
+            <!-- Welcome message -->
+            <div class="flex justify-start">
+                <div class="bg-white rounded-lg shadow-sm border border-gray-200 px-4 py-3 max-w-[85%]">
+                    <p class="text-gray-700">
+                        Hello! I'm an AI simulation of Lant Pritchett, a development economist.
+                        Ask me about development economics, state capability, education systems,
+                        or why I think RCTs are overrated.
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Input Area -->
+        <div class="border-t border-gray-200 bg-white p-4">
+            <div class="max-w-3xl mx-auto">
+                <form id="chat-form" class="flex gap-2">
+                    <input
+                        type="text"
+                        id="message-input"
+                        placeholder="Ask me about development economics..."
+                        class="flex-1 px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                        autocomplete="off"
+                    >
+                    <button
+                        type="submit"
+                        id="send-button"
+                        class="px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
+                    >
+                        Send
+                    </button>
+                </form>
+                <div class="flex justify-between items-center mt-2">
+                    <button
+                        id="clear-button"
+                        class="text-sm text-gray-500 hover:text-gray-700 focus:outline-none"
+                    >
+                        Clear conversation
+                    </button>
+                    <span id="status" class="text-sm text-gray-400"></span>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-white border-t border-gray-200 px-4 py-3">
+        <div class="max-w-3xl mx-auto">
+            <p class="text-xs text-gray-400 text-center">
+                This is an AI simulation for educational purposes. It does not represent the actual views of Lant Pritchett.
+                <br>
+                Built with a fine-tuned language model trained on public lectures and interviews.
+            </p>
+        </div>
+    </footer>
+
+    <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+</html>

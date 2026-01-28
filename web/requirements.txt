@@ -1,0 +1,17 @@
+# LantBot Web Application Dependencies
+
+# Web framework
+flask>=3.0.0
+
+# Rate limiting
+flask-limiter>=3.5.0
+
+# Environment variables
+python-dotenv>=1.0.0
+
+# Tinker (for model inference)
+tinker
+tinker-cookbook
+
+# WSGI server for production
+gunicorn>=21.0.0

@@ -1,0 +1,64 @@
+# Add dependencies here as needed
+
+# =============================================================================
+# INSTALLATION ORDER (IMPORTANT!)
+# =============================================================================
+# For a fresh install:
+# 1. pip uninstall torch torchvision torchaudio -y
+# 2. pip install -r requirements.txt
+#
+# Note: We use specific compatible versions to avoid Windows compatibility issues
+
+# =============================================================================
+# PyTorch - PINNED VERSIONS for Windows compatibility
+# =============================================================================
+# Using PyTorch 2.8.0 - required by WhisperX 3.7.4
+# Note: PyTorch 2.6+ changed torch.load security defaults - we handle this in the code
+
+torch==2.8.0
+torchvision==0.23.0
+torchaudio==2.8.0
+
+# =============================================================================
+# Audio Processing
+# =============================================================================
+# Audio download from YouTube
+yt-dlp>=2024.12.13
+
+# Transcription with speaker diarization (requires PyTorch installed first!)
+# HuggingFace transformers - required by whisperx
+transformers>=4.48.0
+
+# Additional dependencies for whisperx
+faster-whisper>=1.0.0
+# WhisperX main branch requires pyannote.audio>=3.3.2,<4.0.0
+pyannote.audio>=3.3.2,<4.0.0
+num2words>=0.5.13
+jiwer>=3.0.0
+
+# WhisperX for transcription + diarization
+# Using main branch for newer PyTorch support (v3.1.1 is pinned to torch==2.0.0)
+git+https://github.com/m-bain/whisperx.git
+
+# =============================================================================
+# Configuration & Data Processing
+# =============================================================================
+pyyaml>=6.0.1
+pandas>=2.1.4
+python-dotenv>=1.0.0  # For loading .env files
+
+# =============================================================================
+# Web Demo
+# =============================================================================
+flask>=3.0.0
+flask-limiter>=3.5.0
+gunicorn>=21.0.0
+
+# =============================================================================
+# Additional Notes
+# =============================================================================
+# - For speaker diarization, you need a Hugging Face token
+#   1. Sign up at https://huggingface.co/
+#   2. Get token: https://huggingface.co/settings/tokens
+#   3. Accept terms: https://huggingface.co/pyannote/speaker-diarization-3.1
+#   4. Set environment variable: HF_TOKEN=your_token_here
