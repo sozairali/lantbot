@@ -5,14 +5,6 @@ A simple chat interface for the fine-tuned Lant Pritchett model.
 """
 
 import os
-import sys
-from pathlib import Path
-
-# Add project root to path for imports
-PROJECT_ROOT = Path(__file__).parent.parent
-sys.path.insert(0, str(PROJECT_ROOT))
-sys.path.insert(0, str(PROJECT_ROOT / "scripts"))
-
 from flask import Flask, render_template, request, jsonify, session
 from flask_limiter import Limiter
 from flask_limiter.util import get_remote_address
@@ -23,7 +15,7 @@ from tinker_cookbook import renderers
 
 from config import SYSTEM_PROMPT, SAMPLING_CONFIG
 
-load_dotenv(PROJECT_ROOT / ".env")
+load_dotenv()
 
 app = Flask(__name__)
 app.secret_key = os.getenv("FLASK_SECRET_KEY", os.urandom(24))
