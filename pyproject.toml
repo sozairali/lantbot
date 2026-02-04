@@ -1,0 +1,97 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "lantbot"
+version = "0.1.0"
+description = "Chatbot replicating Lant Pritchett's speaking style and viewpoints"
+readme = "README.md"
+requires-python = ">=3.10"
+license = {text = "MIT"}
+authors = [
+    {name = "LantBot Contributors"}
+]
+keywords = ["chatbot", "fine-tuning", "llm", "development-economics"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Science/Research",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+]
+
+dependencies = [
+    "python-dotenv>=1.0.0",
+    "pyyaml>=6.0",
+]
+
+[project.optional-dependencies]
+data = [
+    "yt-dlp>=2024.12.13",
+    "youtube-transcript-api",
+    "pytube",
+    "pandas>=2.1.4",
+    # WhisperX dependencies - note: torch must be installed separately
+    "transformers>=4.48.0",
+    "faster-whisper>=1.0.0",
+    "pyannote.audio>=3.3.2,<4.0.0",
+    "num2words>=0.5.13",
+    "jiwer>=3.0.0",
+]
+training = [
+    "tinker",
+    "openai>=1.0.0",
+]
+inference = [
+    "tinker",
+]
+web = [
+    "flask>=3.0.0",
+    "flask-limiter>=3.5.0",
+    "gunicorn>=21.0.0",
+    "openai>=1.0.0",
+]
+dev = [
+    "pytest>=7.0.0",
+    "black>=24.0.0",
+]
+all = [
+    "lantbot[data,training,inference,web,dev]",
+]
+
+[project.scripts]
+lantbot-download = "lantbot.data.download:main"
+lantbot-transcribe = "lantbot.data.transcribe:main"
+lantbot-extract = "lantbot.data.extract:main"
+lantbot-prepare = "lantbot.data.prepare:main"
+lantbot-train = "lantbot.training.trainer:main"
+lantbot-sampler = "lantbot.training.sampler:main"
+lantbot-chat = "lantbot.inference.chat:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/lantbot"]
+
+[tool.hatch.build.targets.sdist]
+include = [
+    "/src",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+python_files = ["test_*.py"]
+
+[tool.black]
+line-length = 88
+target-version = ["py310", "py311", "py312"]
+include = '\.pyi?$'
+extend-exclude = '''
+/(
+    \.git
+    | \.venv
+    | venv
+    | build
+    | dist
+)/
+'''

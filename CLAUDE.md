@@ -14,128 +14,233 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 LantBot is an experimental chatbot designed to replicate the speaking style and viewpoints of economist Lant Pritchett (https://en.wikipedia.org/wiki/Lant_Pritchett). The project involves:
 
 1. Extracting transcripts from Lant Pritchett's YouTube lectures and other sources
-2. Fine-tuning an open-source language model using Tinker (https://thinkingmachines.ai/tinker/)
+2. Fine-tuning Llama 3.1-8B-Instruct using Tinker (https://thinkingmachines.ai/tinker/)
 3. Building a simple web demo to evaluate how well the model captures his unique voice and perspectives
 
 This is a demo/evaluation project, not intended for production use.
 
-## Project Structure
+## Package Structure
 
-The project follows a multi-stage pipeline:
-
-### 1. Audio Collection & Transcription
-- Download audio from YouTube videos featuring Lant Pritchett (mostly conversations/interviews)
-- Use speech-to-text with speaker diarization to identify different speakers
-- Identify which speaker is Lant Pritchett in each video
-- Keep full conversations with speaker labels (not just Lant's dialogue)
-
-### 2. Data Preparation
-- Clean and format full transcripts with speaker labels
-- Create conversational training data capturing:
-  - Questions/comments directed at Lant
-  - Lant's responses
-  - Full conversational context
-- Format for Tinker fine-tuning (possibly as conversation pairs or full dialogue)
-- Preserve the flow: what people ask → how Lant responds
-
-### 3. Model Fine-tuning
-- Use Tinker platform (https://thinkingmachines.ai/tinker/) for fine-tuning
-- Fine-tune on Lant's dialogue from conversations
-- Evaluate model outputs for style and viewpoint accuracy
-
-### 4. Web Demo
-- Simple web interface to interact with the fine-tuned model
-- Allows testing different prompts and evaluating responses
-- Compare fine-tuned model outputs against baseline
-
-## Directory Structure
+The project is organized as an installable Python package:
 
 ```
 lantbot/
-├── data/
-│   ├── audio/            # Downloaded audio files from YouTube
-│   ├── raw/              # Raw transcripts with speaker diarization (full conversations)
-│   ├── processed/        # Formatted training data (conversation pairs/full dialogues)
-│   └── sources.txt       # List of YouTube URLs and other sources used
-├── scripts/
-│   ├── download_audio.py         # Download audio from YouTube
-│   ├── transcribe_diarize.py     # Transcribe with speaker diarization
-│   ├── identify_speakers.py      # Identify which speaker is Lant
-│   ├── prepare_data.py           # Format data for Tinker fine-tuning
-│   └── evaluate.py               # Evaluate model outputs
+├── src/
+│   └── lantbot/                    # Installable package
+│       ├── __init__.py             # Package version, exports
+│       ├── config.py               # SINGLE source of truth for all config
+│       ├── data/
+│       │   ├── __init__.py
+│       │   ├── download.py         # YouTube audio download
+│       │   ├── transcribe.py       # WhisperX/diarization
+│       │   ├── extract.py          # YouTube transcript API
+│       │   └── prepare.py          # Training data preparation
+│       ├── training/
+│       │   ├── __init__.py
+│       │   ├── trainer.py          # Tinker fine-tuning
+│       │   └── sampler.py          # Sampler creation
+│       ├── inference/
+│       │   ├── __init__.py
+│       │   └── chat.py             # Chat/inference logic
+│       └── utils/
+│           ├── __init__.py
+│           └── youtube.py          # Shared: extract_video_id(), get_project_root()
+├── scripts/                        # Thin CLI entry points
+│   ├── download.py                 # → lantbot.data.download
+│   ├── transcribe.py               # → lantbot.data.transcribe
+│   ├── extract.py                  # → lantbot.data.extract
+│   ├── prepare.py                  # → lantbot.data.prepare
+│   ├── train.py                    # → lantbot.training.trainer
+│   ├── sampler.py                  # → lantbot.training.sampler
+│   └── chat.py                     # → lantbot.inference.chat
 ├── web/
-│   ├── app.py            # Web demo application
-│   └── templates/        # HTML templates for web interface
-├── experiments/
-│   └── notes.md          # Track experiments, parameters, and results
-├── outputs/              # Model responses and evaluation results
-├── .env                  # Environment variables (not committed)
-├── .env.example          # Template for environment variables
-├── config.yaml           # Project configuration
-├── requirements.txt      # Python dependencies
-└── CLAUDE.md            # This file
+│   ├── app.py                      # Flask app (imports from lantbot.config)
+│   ├── templates/index.html
+│   ├── static/
+│   ├── Dockerfile
+│   ├── fly.toml
+│   └── requirements.txt
+├── tests/
+│   └── test_utils.py               # Basic tests
+├── data/
+│   ├── audio/                      # Downloaded audio files
+│   ├── raw/                        # Raw transcripts with speaker diarization
+│   ├── processed/                  # Formatted training data
+│   ├── sources.txt                 # List of YouTube URLs processed
+│   └── speaker_mapping.json        # Maps speaker IDs to "lant" per video
+├── docs/
+├── outputs/                        # Training logs and metrics
+├── pyproject.toml                  # Modern Python packaging
+├── requirements.txt                # Dev dependencies
+└── CLAUDE.md                       # This file
 ```
+
+## Setup
+
+### Install as Editable Package
+
+```bash
+# Create and activate virtual environment
+python -m venv venv
+source venv/Scripts/activate  # Git Bash
+# or: venv\Scripts\activate   # Command Prompt
+
+# Install the package in editable mode
+pip install -e .
+
+# Install with optional dependencies
+pip install -e ".[all]"       # Everything
+pip install -e ".[data]"      # Just data collection tools
+pip install -e ".[training]"  # Just training tools
+pip install -e ".[web]"       # Just web demo dependencies
+```
+
+### Environment Variables
+
+Create a `.env` file in the project root:
+
+```
+HF_TOKEN=your_huggingface_token           # For pyannote speaker diarization
+TINKER_API_KEY=your_tinker_api_key        # For fine-tuning and inference
+OPENAI_API_KEY=your_openai_key            # Optional, for question generation
+FLASK_SECRET_KEY=random_secret_key        # For web app sessions
+MODEL_PATH=tinker://path/to/your/sampler  # For inference
+```
+
+## Running the Pipeline
+
+After installing the package, you can run scripts directly:
+
+```bash
+# Using thin CLI wrappers
+python scripts/download.py
+python scripts/transcribe.py
+python scripts/prepare.py
+python scripts/train.py
+python scripts/sampler.py
+python scripts/chat.py
+
+# Or using entry points (after pip install)
+lantbot-download
+lantbot-transcribe
+lantbot-prepare
+lantbot-train
+lantbot-sampler
+lantbot-chat
+```
+
+### Pipeline Steps
+
+1. **Download audio** - Downloads YouTube audio to `data/audio/`
+2. **Transcribe** - Transcribes with speaker diarization to `data/raw/`
+3. **Prepare** - Creates training data in `data/processed/`
+4. **Train** - Fine-tunes model using Tinker
+5. **Create sampler** - Converts training checkpoint for inference
+6. **Chat** - Interactive chat or single query
+
+### Web Demo
+
+```bash
+cd web
+python app.py
+# Visit http://localhost:5000
+```
+
+## What Has Been Accomplished
+
+### Phase 1: Data Collection (Complete)
+- Downloaded audio from 30+ YouTube videos featuring Lant Pritchett
+- Videos include interviews, podcast appearances, lectures, and panel discussions
+- Sources tracked in `data/sources.txt` and `config.yaml`
+
+### Phase 2: Transcription & Diarization (Complete)
+- Used **WhisperX** for speech-to-text with word-level alignment
+- Used **pyannote** (via Hugging Face) for speaker diarization
+- Raw transcripts stored in `data/raw/` as JSON with speaker labels
+- Created `data/speaker_mapping.json` to identify which speaker is Lant in each video
+
+### Phase 3: Data Preparation (Complete)
+- Implemented intelligent text chunking (150-250 words per response)
+- Splits at natural discourse boundaries (topic shifts, completion markers)
+- Generated follow-up questions using GPT-4o-mini for natural conversation flow
+- Multi-turn conversations (2-3 turns per training example)
+- Output: `data/processed/training_data.jsonl` (~2MB)
+
+### Phase 4: Model Fine-tuning (Complete)
+- Base model: `meta-llama/Llama-3.1-8B-Instruct`
+- LoRA rank: 4 (conservative to prevent overfitting)
+- Learning rate: 1e-6 (very conservative)
+- Epochs: 3 with 80/20 train/val split
+- Uses best validation loss checkpoint
+
+### Phase 5: Inference Setup (Complete)
+- Sampler creation from training checkpoint
+- CLI chat interface for testing
+- Tinker's OpenAI-compatible API for inference
+
+### Phase 6: Web Application (Complete)
+- Flask web app with clean chat interface
+- Rate limiting (30 requests/minute)
+- Deployment ready with Dockerfile and fly.toml
 
 ## Coding Principles
 
+**Package-Based Architecture**
+- All logic lives in `src/lantbot/` as proper Python modules
+- Scripts in `scripts/` are thin wrappers that import from the package
+- Single source of truth: `src/lantbot/config.py` for all configuration
+- Shared utilities: `src/lantbot/utils/` for common functions
+
+**Import Pattern**
+```python
+# In src/lantbot/data/download.py
+from lantbot.config import SYSTEM_PROMPT
+from lantbot.utils.youtube import extract_video_id, get_project_root
+
+# In scripts/download.py (thin wrapper)
+from lantbot.data.download import main
+
+if __name__ == "__main__":
+    main()
+```
+
 **Simplicity & Iteration**
-- Keep scripts simple and linear - don't over-architect for a demo
-- It's fine to have separate scripts for each stage (extract → prepare → evaluate)
+- Keep scripts simple and linear
+- Separate scripts for each stage
 - Prioritize code that's easy to modify and experiment with
 
-**Environment & Dependencies**
-- Use a virtual environment and track dependencies in requirements.txt
-- Keep API keys and credentials in environment variables or .env files (never commit them)
+## Configuration
 
-**Data Organization**
-- Separate raw data (transcripts) from processed data (training format) from outputs (model responses)
-- Keep a record of which YouTube videos/sources you used in data/sources.txt
+All configuration lives in `src/lantbot/config.py`:
 
-**Experiment Tracking**
-- Document what you tried in experiments/notes.md (which models, hyperparameters, prompt formats)
-- Keep examples of good/bad outputs to evaluate progress
+- `SYSTEM_PROMPT` - The persona prompt for Lant Pritchett
+- `DATA_CONFIG` - Chunk sizes, turn limits, etc.
+- `TRAINING_CONFIG` - Model, LoRA rank, learning rate, epochs
+- `SAMPLING_CONFIG` - Temperature, top_p, max_tokens
+- `TOPIC_SHIFT_MARKERS`, `COMPLETION_MARKERS`, `CONTINUATION_MARKERS` - Discourse markers
+- `LLAMA3_TOKENS` - Special token IDs
+- `EOT_WEIGHT` - Weight for end-of-turn token during training
 
-**Configuration Over Code**
-- Store things like video URLs, model parameters, and prompts in config.yaml rather than hardcoding
+## Key Technical Decisions
 
-## Setup Commands
+1. **Llama 3.1-8B-Instruct** - Chosen for good instruction-following and reasonable size
+2. **LoRA rank 4** - Very conservative to prevent overfitting on small dataset
+3. **Multi-turn training** - Preserves conversational context and flow
+4. **Discourse-aware splitting** - Uses linguistic markers to find natural break points
+5. **Validation-based selection** - Uses best val loss checkpoint, not final epoch
+6. **Tinker OpenAI-compatible API** - Simplifies inference integration
+7. **Package structure** - Proper Python packaging with `pyproject.toml`
 
-**Initial setup (Windows):**
-```cmd
-python -m venv venv
-venv\Scripts\activate
-pip install -r requirements.txt
-copy .env.example .env
-# Then edit .env with your API keys
-```
+## Testing
 
-**Or with Git Bash:**
 ```bash
-python -m venv venv
-source venv/Scripts/activate
-pip install -r requirements.txt
-cp .env.example .env
+# Run tests
+pytest tests/ -v
+
+# Or run specific test file
+python -m pytest tests/test_utils.py -v
 ```
 
-**Running scripts:**
-```cmd
-python scripts\extract_transcripts.py
-python scripts\prepare_data.py
-python scripts\evaluate.py
-```
+## Next Steps: Publications Pipeline
 
-**Running web demo:**
-```cmd
-python web\app.py
-```
-
-## Key Considerations
-
-**Data Quality**: Since Lant Pritchett has a distinctive voice and perspective on development economics, the quality and quantity of transcripts directly impacts how well the model can replicate his style.
-
-**Fine-tuning Approach**: The Tinker platform handles the technical aspects of fine-tuning. Focus on data preparation and prompt engineering to get the best results.
-
-**Evaluation**: The goal is to assess whether fine-tuning can capture:
-- His speaking style and tone
-- His specific viewpoints on development, education, and economics
-- His use of examples and argumentation patterns
+The next phase will supplement the training data with content from Lant Pritchett's ~280 academic publications. See `docs/PUBLICATIONS_PIPELINE_PLAN.md` for the complete technical specification.

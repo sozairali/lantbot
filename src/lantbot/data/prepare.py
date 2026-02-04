@@ -12,32 +12,29 @@ import os
 import re
 import time
 from pathlib import Path
+from typing import Dict, List, Optional, Tuple
 
 from dotenv import load_dotenv
 
-from config import (
+from lantbot.config import (
     SYSTEM_PROMPT,
     DATA_CONFIG,
     TOPIC_SHIFT_MARKERS,
     COMPLETION_MARKERS,
     CONTINUATION_MARKERS,
 )
-
-load_dotenv()
-
-# Paths
-SCRIPT_DIR = Path(__file__).parent
-PROJECT_DIR = SCRIPT_DIR.parent
-SPEAKER_MAPPING_PATH = PROJECT_DIR / "data" / "speaker_mapping.json"
+from lantbot.utils.youtube import get_project_root
 
 
-def load_speaker_mapping():
-    """Load the speaker mapping that identifies which speaker is Lant in each video."""
-    if not SPEAKER_MAPPING_PATH.exists():
-        print(f"WARNING: {SPEAKER_MAPPING_PATH} not found")
-        return {}
-    with open(SPEAKER_MAPPING_PATH, 'r', encoding='utf-8') as f:
-        return json.load(f)
+def get_paths():
+    """Get project paths for data preparation."""
+    project_root = get_project_root()
+    return {
+        "raw_dir": project_root / "data" / "raw",
+        "output_dir": project_root / "data" / "processed",
+        "speaker_mapping": project_root / "data" / "speaker_mapping.json",
+        "env_file": project_root / ".env",
+    }
 
 
 # Unpack data config
@@ -48,23 +45,33 @@ TURNS_PER_EXAMPLE = DATA_CONFIG["turns_per_example"]
 MIN_RESPONSE_WORDS = DATA_CONFIG["min_response_words"]
 
 
-def load_transcript(path):
-    with open(path, 'r', encoding='utf-8') as f:
+def load_speaker_mapping(speaker_mapping_path: Path) -> Dict:
+    """Load the speaker mapping that identifies which speaker is Lant in each video."""
+    if not speaker_mapping_path.exists():
+        print(f"WARNING: {speaker_mapping_path} not found")
+        return {}
+    with open(speaker_mapping_path, "r", encoding="utf-8") as f:
         return json.load(f)
 
 
-def clean_text(text):
+def load_transcript(path: Path) -> Dict:
+    """Load a transcript JSON file."""
+    with open(path, "r", encoding="utf-8") as f:
+        return json.load(f)
+
+
+def clean_text(text: str) -> str:
     """Clean text: normalize whitespace, light disfluency removal."""
     # Normalize whitespace
-    text = re.sub(r'\s+', ' ', text).strip()
+    text = re.sub(r"\s+", " ", text).strip()
     # Remove excessive filler words (keep some for natural speech)
-    text = re.sub(r'\b(um|uh)\s+(um|uh)\s+', '', text, flags=re.IGNORECASE)
+    text = re.sub(r"\b(um|uh)\s+(um|uh)\s+", "", text, flags=re.IGNORECASE)
     # Clean up repeated words: "the the" -> "the"
-    text = re.sub(r'\b(\w+)\s+\1\b', r'\1', text, flags=re.IGNORECASE)
+    text = re.sub(r"\b(\w+)\s+\1\b", r"\1", text, flags=re.IGNORECASE)
     return text
 
 
-def merge_turns(segments, lant_speaker_id):
+def merge_turns(segments: List[Dict], lant_speaker_id: str) -> List[Dict]:
     """Merge consecutive segments from the same speaker into turns."""
     if not segments:
         return []
@@ -74,28 +81,28 @@ def merge_turns(segments, lant_speaker_id):
     current_texts = []
 
     for seg in segments:
-        speaker = seg.get('speaker', 'UNKNOWN')
-        text = seg.get('text', '').strip()
+        speaker = seg.get("speaker", "UNKNOWN")
+        text = seg.get("text", "").strip()
         if not text:
             continue
 
-        role = 'lant' if speaker == lant_speaker_id else 'other'
+        role = "lant" if speaker == lant_speaker_id else "other"
 
         if role != current_role:
             if current_texts:
-                turns.append({'role': current_role, 'text': ' '.join(current_texts)})
+                turns.append({"role": current_role, "text": " ".join(current_texts)})
             current_role = role
             current_texts = [text]
         else:
             current_texts.append(text)
 
     if current_texts:
-        turns.append({'role': current_role, 'text': ' '.join(current_texts)})
+        turns.append({"role": current_role, "text": " ".join(current_texts)})
 
     return turns
 
 
-def find_natural_split_point(text, target_pos):
+def find_natural_split_point(text: str, target_pos: int) -> int:
     """
     Find the best natural split point near target_pos using discourse analysis.
 
@@ -119,7 +126,7 @@ def find_natural_split_point(text, target_pos):
             marker_end = search_start + idx + len(marker)
             # Find next sentence end after the continuation
             rest = text[marker_end:]
-            next_sent = re.search(r'[.!?]\s+', rest)
+            next_sent = re.search(r"[.!?]\s+", rest)
             if next_sent:
                 return marker_end + next_sent.end()
 
@@ -132,10 +139,12 @@ def find_natural_split_point(text, target_pos):
             # Find sentence end after the completion marker
             marker_pos = search_start + idx
             rest = text[marker_pos:]
-            sent_end = re.search(r'[.!?]\s+', rest)
+            sent_end = re.search(r"[.!?]\s+", rest)
             if sent_end:
                 split_pos = marker_pos + sent_end.end()
-                if best_completion is None or abs(split_pos - target_pos) < abs(best_completion - target_pos):
+                if best_completion is None or abs(split_pos - target_pos) < abs(
+                    best_completion - target_pos
+                ):
                     best_completion = split_pos
 
     if best_completion:
@@ -148,7 +157,9 @@ def find_natural_split_point(text, target_pos):
         idx = search_region_lower.find(marker_lower)
         if idx != -1:
             split_pos = search_start + idx
-            if best_shift is None or abs(split_pos - target_pos) < abs(best_shift - target_pos):
+            if best_shift is None or abs(split_pos - target_pos) < abs(
+                best_shift - target_pos
+            ):
                 best_shift = split_pos
 
     if best_shift:
@@ -156,7 +167,7 @@ def find_natural_split_point(text, target_pos):
 
     # Fall back to sentence boundaries
     sentence_ends = []
-    for match in re.finditer(r'[.!?]\s+', search_region):
+    for match in re.finditer(r"[.!?]\s+", search_region):
         sentence_ends.append(search_start + match.end())
 
     if sentence_ends:
@@ -167,10 +178,17 @@ def find_natural_split_point(text, target_pos):
     return target_pos
 
 
-def split_into_chunks(text, target_words=TARGET_WORDS, min_words=MIN_WORDS, max_words=MAX_WORDS):
+def split_into_chunks(
+    text: str,
+    target_words: int = TARGET_WORDS,
+    min_words: int = MIN_WORDS,
+    max_words: int = MAX_WORDS,
+) -> List[str]:
     """
     Split text into chunks of target_words, breaking at natural points.
-    Returns list of text chunks.
+
+    Returns:
+        List of text chunks
     """
     text = clean_text(text)
     words = text.split()
@@ -183,7 +201,6 @@ def split_into_chunks(text, target_words=TARGET_WORDS, min_words=MIN_WORDS, max_
 
     while current_start < len(text):
         # Estimate where we want to split (at target_words)
-        words_so_far = len(text[:current_start].split())
         remaining_words = len(text[current_start:].split())
 
         if remaining_words <= max_words:
@@ -197,7 +214,7 @@ def split_into_chunks(text, target_words=TARGET_WORDS, min_words=MIN_WORDS, max_
         target_char_pos = current_start
         word_count = 0
         for i, char in enumerate(text[current_start:]):
-            if char == ' ':
+            if char == " ":
                 word_count += 1
                 if word_count >= target_words:
                     target_char_pos = current_start + i
@@ -215,7 +232,21 @@ def split_into_chunks(text, target_words=TARGET_WORDS, min_words=MIN_WORDS, max_
     return chunks
 
 
-def generate_initial_question(context, response, client):
+def get_openai_client():
+    """Get OpenAI client if API key is available."""
+    api_key = os.getenv("OPENAI_API_KEY")
+    if not api_key:
+        return None
+    try:
+        from openai import OpenAI
+
+        return OpenAI(api_key=api_key)
+    except ImportError:
+        print("Warning: openai package not installed. Run: pip install openai")
+        return None
+
+
+def generate_initial_question(context: str, response: str, client) -> Optional[str]:
     """Generate the first question for a conversation based on context."""
     prompt = f"""Given this interviewer context and the beginning of Lant Pritchett's response, generate a natural question that would prompt this response.
 
@@ -232,18 +263,20 @@ Question:"""
             model="gpt-4o-mini",
             messages=[{"role": "user", "content": prompt}],
             max_tokens=150,
-            temperature=0.4
+            temperature=0.4,
         )
         question = completion.choices[0].message.content.strip()
-        question = re.sub(r'^["\'"]|["\'"]$', '', question)
-        question = re.sub(r'^(Question:|Q:)\s*', '', question, flags=re.IGNORECASE)
+        question = re.sub(r'^["\'"]|["\'"]$', "", question)
+        question = re.sub(r"^(Question:|Q:)\s*", "", question, flags=re.IGNORECASE)
         return question
     except Exception as e:
         print(f"    LLM error: {e}")
         return None
 
 
-def generate_followup_question(previous_chunk, next_chunk, client):
+def generate_followup_question(
+    previous_chunk: str, next_chunk: str, client
+) -> Optional[str]:
     """
     Generate a natural follow-up question that bridges two chunks.
     References something from the previous chunk to create continuity.
@@ -268,17 +301,17 @@ Follow-up question:"""
             model="gpt-4o-mini",
             messages=[{"role": "user", "content": prompt}],
             max_tokens=100,
-            temperature=0.5
+            temperature=0.5,
         )
         question = completion.choices[0].message.content.strip()
-        question = re.sub(r'^["\'"]|["\'"]$', '', question)
+        question = re.sub(r'^["\'"]|["\'"]$', "", question)
         return question
     except Exception as e:
         print(f"    LLM error: {e}")
         return None
 
 
-def generate_lecture_question(chunk, chunk_index, client):
+def generate_lecture_question(chunk: str, chunk_index: int, client) -> Optional[str]:
     """Generate a question for a lecture chunk."""
     if chunk_index == 0:
         prompt = f"""This is the beginning of a lecture by economist Lant Pritchett. Generate an opening question that someone might ask to prompt this explanation.
@@ -298,21 +331,23 @@ Generate ONLY the question:"""
             model="gpt-4o-mini",
             messages=[{"role": "user", "content": prompt}],
             max_tokens=100,
-            temperature=0.5
+            temperature=0.5,
         )
         question = completion.choices[0].message.content.strip()
-        question = re.sub(r'^["\'"]|["\'"]$', '', question)
-        question = re.sub(r'^(Question:|Q:)\s*', '', question, flags=re.IGNORECASE)
+        question = re.sub(r'^["\'"]|["\'"]$', "", question)
+        question = re.sub(r"^(Question:|Q:)\s*", "", question, flags=re.IGNORECASE)
         return question
     except Exception as e:
         print(f"    LLM error: {e}")
         return None
 
 
-def create_multi_turn_conversation(chunks, questions):
+def create_multi_turn_conversation(chunks: List[str], questions: List[str]) -> Dict:
     """
     Create a multi-turn conversation from chunks and questions.
-    Returns a single training example with multiple turns.
+
+    Returns:
+        A single training example with multiple turns
     """
     messages = [{"role": "system", "content": SYSTEM_PROMPT}]
 
@@ -323,28 +358,32 @@ def create_multi_turn_conversation(chunks, questions):
     return {"messages": messages}
 
 
-def extract_qa_pairs(turns, min_response_words=MIN_RESPONSE_WORDS):
+def extract_qa_pairs(
+    turns: List[Dict], min_response_words: int = MIN_RESPONSE_WORDS
+) -> List[Tuple[str, str]]:
     """
     Extract Q&A pairs from conversation turns.
-    Returns list of (context, response) tuples.
+
+    Returns:
+        List of (context, response) tuples
     """
     pairs = []
 
     for i, turn in enumerate(turns):
-        if turn['role'] != 'lant':
+        if turn["role"] != "lant":
             continue
 
-        response = clean_text(turn['text'])
+        response = clean_text(turn["text"])
         if len(response.split()) < min_response_words:
             continue
 
         # Gather preceding context (up to 3 turns back)
         context_parts = []
         for j in range(max(0, i - 3), i):
-            if turns[j]['role'] == 'other':
-                context_parts.append(turns[j]['text'])
+            if turns[j]["role"] == "other":
+                context_parts.append(turns[j]["text"])
 
-        context = clean_text(' '.join(context_parts))
+        context = clean_text(" ".join(context_parts))
 
         if context and response:
             pairs.append((context, response))
@@ -352,7 +391,7 @@ def extract_qa_pairs(turns, min_response_words=MIN_RESPONSE_WORDS):
     return pairs
 
 
-def process_interview(turns, llm_client):
+def process_interview(turns: List[Dict], llm_client) -> List[Dict]:
     """
     Process interview transcript into multi-turn training examples.
     Splits long responses and creates natural follow-up questions.
@@ -378,7 +417,9 @@ def process_interview(turns, llm_client):
         # Generate follow-up questions for subsequent chunks
         for i in range(1, len(chunks)):
             if llm_client:
-                followup = generate_followup_question(chunks[i-1], chunks[i], llm_client)
+                followup = generate_followup_question(
+                    chunks[i - 1], chunks[i], llm_client
+                )
                 questions.append(followup or "Can you elaborate on that?")
             else:
                 questions.append("Can you elaborate on that?")
@@ -397,13 +438,13 @@ def process_interview(turns, llm_client):
     return examples
 
 
-def process_lecture(turns, llm_client):
+def process_lecture(turns: List[Dict], llm_client) -> List[Dict]:
     """
     Process lecture/monologue into multi-turn training examples.
     """
     examples = []
 
-    full_text = ' '.join(t['text'] for t in turns if t['role'] == 'lant')
+    full_text = " ".join(t["text"] for t in turns if t["role"] == "lant")
     chunks = split_into_chunks(full_text)
 
     if not chunks:
@@ -430,20 +471,22 @@ def process_lecture(turns, llm_client):
     return examples
 
 
-def process_transcript(transcript, video_id, lant_speaker_id, llm_client=None):
+def process_transcript(
+    transcript: Dict, video_id: str, lant_speaker_id: Optional[str], llm_client=None
+) -> List[Dict]:
     """Process one transcript into training examples."""
     if not lant_speaker_id:
         print(f"  Skipping: no lant_speaker_id in speaker_mapping.json")
         return []
 
-    segments = transcript.get('segments', [])
+    segments = transcript.get("segments", [])
     turns = merge_turns(segments, lant_speaker_id)
 
     if not turns:
         return []
 
     # Check if single-speaker (lecture) or multi-speaker (interview)
-    has_other = any(t['role'] == 'other' for t in turns)
+    has_other = any(t["role"] == "other" for t in turns)
 
     if has_other:
         examples = process_interview(turns, llm_client)
@@ -455,20 +498,7 @@ def process_transcript(transcript, video_id, lant_speaker_id, llm_client=None):
     return examples
 
 
-def get_openai_client():
-    """Get OpenAI client if API key is available."""
-    api_key = os.getenv('OPENAI_API_KEY')
-    if not api_key:
-        return None
-    try:
-        from openai import OpenAI
-        return OpenAI(api_key=api_key)
-    except ImportError:
-        print("Warning: openai package not installed. Run: pip install openai")
-        return None
-
-
-def compute_stats(examples):
+def compute_stats(examples: List[Dict]) -> Dict:
     """Compute statistics about the training examples."""
     total_examples = len(examples)
     total_turns = 0
@@ -476,10 +506,10 @@ def compute_stats(examples):
     response_lengths = []
 
     for ex in examples:
-        for msg in ex['messages']:
-            if msg['role'] == 'assistant':
+        for msg in ex["messages"]:
+            if msg["role"] == "assistant":
                 total_turns += 1
-                words = len(msg['content'].split())
+                words = len(msg["content"].split())
                 total_assistant_words += words
                 response_lengths.append(words)
 
@@ -487,26 +517,33 @@ def compute_stats(examples):
     avg_turns = total_turns / total_examples if total_examples else 0
 
     return {
-        'total_examples': total_examples,
-        'total_turns': total_turns,
-        'total_words': total_assistant_words,
-        'avg_words_per_response': avg_words,
-        'avg_turns_per_example': round(avg_turns, 1),
-        'min_response': min(response_lengths) if response_lengths else 0,
-        'max_response': max(response_lengths) if response_lengths else 0,
+        "total_examples": total_examples,
+        "total_turns": total_turns,
+        "total_words": total_assistant_words,
+        "avg_words_per_response": avg_words,
+        "avg_turns_per_example": round(avg_turns, 1),
+        "min_response": min(response_lengths) if response_lengths else 0,
+        "max_response": max(response_lengths) if response_lengths else 0,
     }
 
 
 def main():
-    raw_dir = PROJECT_DIR / "data" / "raw"
-    output_dir = PROJECT_DIR / "data" / "processed"
-    output_dir.mkdir(parents=True, exist_ok=True)
+    """Main data preparation pipeline."""
+    paths = get_paths()
+
+    # Load environment variables
+    if paths["env_file"].exists():
+        load_dotenv(paths["env_file"])
+
+    paths["output_dir"].mkdir(parents=True, exist_ok=True)
 
     # Load speaker mapping
-    speaker_mapping = load_speaker_mapping()
+    speaker_mapping = load_speaker_mapping(paths["speaker_mapping"])
     if not speaker_mapping:
         print("ERROR: Could not load speaker_mapping.json")
-        print("Please create data/speaker_mapping.json with lant_speaker_id for each video.")
+        print(
+            "Please create data/speaker_mapping.json with lant_speaker_id for each video."
+        )
         return
 
     # Try to get LLM client
@@ -516,26 +553,26 @@ def main():
     else:
         print("No OPENAI_API_KEY found - using raw context as questions\n")
 
-    transcript_files = sorted(raw_dir.glob("*_transcript.json"))
+    transcript_files = sorted(paths["raw_dir"].glob("*_transcript.json"))
     print(f"Found {len(transcript_files)} transcripts\n")
 
     all_examples = []
 
     for tf in transcript_files:
-        video_id = tf.stem.replace('_transcript', '')
+        video_id = tf.stem.replace("_transcript", "")
         transcript = load_transcript(tf)
-        title = transcript.get('metadata', {}).get('title', 'Unknown')
+        title = transcript.get("metadata", {}).get("title", "Unknown")
         print(f"{video_id}: {title[:50]}...")
 
         # Get lant_speaker_id from speaker_mapping
         video_mapping = speaker_mapping.get(video_id, {})
-        lant_speaker_id = video_mapping.get('lant_speaker_id')
+        lant_speaker_id = video_mapping.get("lant_speaker_id")
 
         examples = process_transcript(transcript, video_id, lant_speaker_id, llm_client)
 
         # Add source metadata
         for ex in examples:
-            ex['source'] = {'video_id': video_id, 'title': title}
+            ex["source"] = {"video_id": video_id, "title": title}
 
         all_examples.extend(examples)
         print(f"  -> {len(examples)} examples\n")
@@ -545,10 +582,10 @@ def main():
             time.sleep(0.3)
 
     # Write output
-    output_path = output_dir / "training_data.jsonl"
-    with open(output_path, 'w', encoding='utf-8') as f:
+    output_path = paths["output_dir"] / "training_data.jsonl"
+    with open(output_path, "w", encoding="utf-8") as f:
         for ex in all_examples:
-            f.write(json.dumps(ex, ensure_ascii=False) + '\n')
+            f.write(json.dumps(ex, ensure_ascii=False) + "\n")
 
     # Stats
     stats = compute_stats(all_examples)

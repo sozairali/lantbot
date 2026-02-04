@@ -1,83 +1,83 @@
 """
-Transcribe audio files with speaker diarization using WhisperX
+Transcribe audio files with speaker diarization using WhisperX.
 
-This script:
+This module:
 1. Loads audio files from data/audio/
 2. Transcribes using WhisperX (Whisper + alignment)
 3. Performs speaker diarization to identify different speakers
 4. Saves transcripts with speaker labels to data/raw/
 
 Prerequisites:
-- PyTorch installed (see requirements.txt)
+- PyTorch installed
 - whisperx installed: pip install whisperx
 - Hugging Face token for pyannote models (for diarization)
   Get token at: https://huggingface.co/settings/tokens
   Accept terms at: https://huggingface.co/pyannote/speaker-diarization-3.1
 """
 
-import os
-import sys
 import json
-from pathlib import Path
-from datetime import datetime
-from typing import List, Dict, Optional
+import os
 import warnings
+from datetime import datetime
+from pathlib import Path
+from typing import Dict, List, Optional
 
-warnings.filterwarnings('ignore')
+from dotenv import load_dotenv
 
-# Add project root to path
-PROJECT_ROOT = Path(__file__).parent.parent
-sys.path.insert(0, str(PROJECT_ROOT))
+from lantbot.utils.youtube import get_project_root
 
-# Load environment variables from .env file if it exists
-try:
-    from dotenv import load_dotenv
-    env_file = PROJECT_ROOT / ".env"
-    if env_file.exists():
-        load_dotenv(env_file)
-except ImportError:
-    pass  # python-dotenv not installed, will use system env vars
-
-# Directories
-AUDIO_DIR = PROJECT_ROOT / "data" / "audio"
-RAW_DATA_DIR = PROJECT_ROOT / "data" / "raw"
-DOWNLOAD_LOG = AUDIO_DIR / "download_log.json"
+warnings.filterwarnings("ignore")
 
 # Check if whisperx is available
+WHISPERX_AVAILABLE = False
+torch = None
+
 try:
-    import torch
+    import torch as _torch
+
+    torch = _torch
 
     # Fix for PyTorch 2.6+ weights_only security change
-    # Monkey-patch lightning_fabric to use weights_only=False for trusted model files
-    # This is necessary because pyannote models contain omegaconf objects
     try:
         import lightning_fabric.utilities.cloud_io as cloud_io
+
         _original_load = cloud_io._load
 
         def _patched_load(path_or_url, map_location=None, weights_only=None):
             """Patched version that uses weights_only=False for model loading"""
-            # Always use weights_only=False for pyannote models (trusted source)
-            return torch.load(path_or_url, map_location=map_location, weights_only=False)
+            return torch.load(
+                path_or_url, map_location=map_location, weights_only=False
+            )
 
         cloud_io._load = _patched_load
-    except Exception as e:
-        print(f"Warning: Could not patch lightning_fabric: {e}")
+    except Exception:
+        pass
 
     import whisperx
+
     WHISPERX_AVAILABLE = True
 
 except ImportError:
-    WHISPERX_AVAILABLE = False
-    print("WARNING: whisperx not installed. Please install PyTorch and whisperx first.")
-    print("See requirements.txt for installation instructions.")
+    pass
 
 
-def load_download_log() -> List[Dict]:
-    """Load the download log to get metadata about audio files"""
-    if not DOWNLOAD_LOG.exists():
+def get_paths():
+    """Get project paths for transcription."""
+    project_root = get_project_root()
+    return {
+        "audio_dir": project_root / "data" / "audio",
+        "raw_dir": project_root / "data" / "raw",
+        "download_log": project_root / "data" / "audio" / "download_log.json",
+        "env_file": project_root / ".env",
+    }
+
+
+def load_download_log(download_log_path: Path) -> List[Dict]:
+    """Load the download log to get metadata about audio files."""
+    if not download_log_path.exists():
         return []
 
-    with open(DOWNLOAD_LOG, 'r', encoding='utf-8') as f:
+    with open(download_log_path, "r", encoding="utf-8") as f:
         return json.load(f)
 
 
@@ -86,10 +86,10 @@ def transcribe_and_diarize(
     model_name: str = "base",
     device: str = "cpu",
     compute_type: str = "int8",
-    hf_token: Optional[str] = None
+    hf_token: Optional[str] = None,
 ) -> Optional[Dict]:
     """
-    Transcribe audio file with speaker diarization
+    Transcribe audio file with speaker diarization.
 
     Args:
         audio_file: Path to audio file
@@ -117,9 +117,7 @@ def transcribe_and_diarize(
         # 1. Transcribe with Whisper
         print(f"  Transcribing with Whisper...")
         model = whisperx.load_model(
-            model_name,
-            device=device,
-            compute_type=compute_type
+            model_name, device=device, compute_type=compute_type
         )
 
         result = model.transcribe(audio, batch_size=16)
@@ -128,8 +126,7 @@ def transcribe_and_diarize(
         # 2. Align whisper output
         print(f"  Aligning transcription...")
         model_a, metadata = whisperx.load_align_model(
-            language_code=result["language"],
-            device=device
+            language_code=result["language"], device=device
         )
         result = whisperx.align(
             result["segments"],
@@ -137,20 +134,16 @@ def transcribe_and_diarize(
             metadata,
             audio,
             device,
-            return_char_alignments=False
+            return_char_alignments=False,
         )
         print(f"  Alignment complete")
 
         # 3. Assign speaker labels (diarization)
         if hf_token:
             print(f"  Performing speaker diarization...")
-            # Import DiarizationPipeline from whisperx.diarize module
             from whisperx.diarize import DiarizationPipeline
 
-            diarize_model = DiarizationPipeline(
-                use_auth_token=hf_token,
-                device=device
-            )
+            diarize_model = DiarizationPipeline(use_auth_token=hf_token, device=device)
 
             diarize_segments = diarize_model(audio)
             result = whisperx.assign_word_speakers(diarize_segments, result)
@@ -167,7 +160,9 @@ def transcribe_and_diarize(
 
         num_speakers = len(speakers)
         if num_speakers > 0:
-            print(f"  Detected {num_speakers} speaker(s): {', '.join(sorted(speakers))}")
+            print(
+                f"  Detected {num_speakers} speaker(s): {', '.join(sorted(speakers))}"
+            )
 
         # Clean up models to free memory
         del model
@@ -181,17 +176,13 @@ def transcribe_and_diarize(
     except Exception as e:
         print(f"  [FAIL] Error during transcription: {e}")
         import traceback
+
         traceback.print_exc()
         return None
 
 
-def save_transcript(
-    video_id: str,
-    result: Dict,
-    metadata: Dict,
-    output_dir: Path
-):
-    """Save transcription results to JSON and readable text formats"""
+def save_transcript(video_id: str, result: Dict, metadata: Dict, output_dir: Path):
+    """Save transcription results to JSON and readable text formats."""
 
     # Save JSON format
     json_file = output_dir / f"{video_id}_transcript.json"
@@ -201,10 +192,10 @@ def save_transcript(
         "metadata": metadata,
         "language": result.get("language", "unknown"),
         "segments": result["segments"],
-        "transcribed_at": datetime.now().isoformat()
+        "transcribed_at": datetime.now().isoformat(),
     }
 
-    with open(json_file, 'w', encoding='utf-8') as f:
+    with open(json_file, "w", encoding="utf-8") as f:
         json.dump(output_data, f, indent=2, ensure_ascii=False)
 
     print(f"  Saved JSON: {json_file.name}")
@@ -212,7 +203,7 @@ def save_transcript(
     # Save readable text format
     txt_file = output_dir / f"{video_id}_transcript.txt"
 
-    with open(txt_file, 'w', encoding='utf-8') as f:
+    with open(txt_file, "w", encoding="utf-8") as f:
         # Header
         f.write("=" * 80 + "\n")
         f.write(f"VIDEO: {metadata.get('title', 'Unknown')}\n")
@@ -252,7 +243,7 @@ def save_transcript(
 
 
 def main():
-    """Main transcription pipeline"""
+    """Main transcription pipeline."""
     print("=" * 80)
     print("LantBot Transcription & Diarization (WhisperX)")
     print("=" * 80)
@@ -260,13 +251,23 @@ def main():
     if not WHISPERX_AVAILABLE:
         print("\nERROR: WhisperX is not installed.")
         print("\nTo install:")
-        print("  1. Install PyTorch (with CUDA for GPU): https://pytorch.org/get-started/locally/")
+        print(
+            "  1. Install PyTorch (with CUDA for GPU): https://pytorch.org/get-started/locally/"
+        )
         print("  2. Install WhisperX: pip install whisperx")
         print("\nFor speaker diarization, you also need a Hugging Face token:")
         print("  1. Get token at: https://huggingface.co/settings/tokens")
-        print("  2. Accept terms at: https://huggingface.co/pyannote/speaker-diarization-3.1")
+        print(
+            "  2. Accept terms at: https://huggingface.co/pyannote/speaker-diarization-3.1"
+        )
         print("  3. Set HF_TOKEN environment variable or pass via --hf-token")
         return
+
+    paths = get_paths()
+
+    # Load environment variables
+    if paths["env_file"].exists():
+        load_dotenv(paths["env_file"])
 
     # Check for GPU
     device = "cuda" if torch.cuda.is_available() else "cpu"
@@ -274,16 +275,20 @@ def main():
 
     print(f"\nDevice: {device}")
     if device == "cpu":
-        print("  Note: Running on CPU. This will be slower. Consider using GPU for faster processing.")
+        print(
+            "  Note: Running on CPU. This will be slower. Consider using GPU for faster processing."
+        )
 
     # Get HF token from environment
     hf_token = os.getenv("HF_TOKEN")
     if not hf_token:
         print("\n[WARNING] No HF_TOKEN found in environment variables")
-        print("Speaker diarization will be skipped. Transcripts will not have speaker labels.")
+        print(
+            "Speaker diarization will be skipped. Transcripts will not have speaker labels."
+        )
         print("To enable diarization, set HF_TOKEN environment variable.")
         response = input("\nContinue without speaker diarization? (y/n): ")
-        if response.lower() != 'y':
+        if response.lower() != "y":
             print("Exiting. Set HF_TOKEN and try again.")
             return
     else:
@@ -291,47 +296,43 @@ def main():
 
     # Load download log
     print("\nLoading download log...")
-    download_log = load_download_log()
+    download_log = load_download_log(paths["download_log"])
 
     if not download_log:
         print("No audio files found in download log")
-        print(f"Expected log at: {DOWNLOAD_LOG}")
+        print(f"Expected log at: {paths['download_log']}")
         return
 
     print(f"Found {len(download_log)} audio file(s)")
 
     # Ensure output directory exists
-    RAW_DATA_DIR.mkdir(parents=True, exist_ok=True)
+    paths["raw_dir"].mkdir(parents=True, exist_ok=True)
 
     # Process each audio file
-    results = {
-        'success': [],
-        'failed': [],
-        'skipped': []
-    }
+    results = {"success": [], "failed": [], "skipped": []}
 
     # Model configuration
-    model_name = "base"  # Options: tiny, base, small, medium, large-v2, large-v3
+    model_name = "base"
     print(f"\nUsing Whisper model: {model_name}")
     print("(You can change this in the script if needed)\n")
 
     for i, entry in enumerate(download_log, 1):
-        video_id = entry['video_id']
-        audio_file = Path(entry['audio_file'])
-        metadata = entry['metadata']
+        video_id = entry["video_id"]
+        audio_file = Path(entry["audio_file"])
+        metadata = entry["metadata"]
 
         print(f"\n[{i}/{len(download_log)}] {metadata.get('title', 'Unknown')}")
 
         if not audio_file.exists():
             print(f"  [FAIL] Audio file not found: {audio_file}")
-            results['failed'].append(video_id)
+            results["failed"].append(video_id)
             continue
 
         # Check if already processed
-        json_output = RAW_DATA_DIR / f"{video_id}_transcript.json"
+        json_output = paths["raw_dir"] / f"{video_id}_transcript.json"
         if json_output.exists():
             print(f"  [SKIP] Already transcribed")
-            results['skipped'].append(video_id)
+            results["skipped"].append(video_id)
             continue
 
         # Transcribe and diarize
@@ -340,15 +341,15 @@ def main():
             model_name=model_name,
             device=device,
             compute_type=compute_type,
-            hf_token=hf_token
+            hf_token=hf_token,
         )
 
         if result:
-            save_transcript(video_id, result, metadata, RAW_DATA_DIR)
-            results['success'].append(video_id)
+            save_transcript(video_id, result, metadata, paths["raw_dir"])
+            results["success"].append(video_id)
             print(f"  [OK] Transcription complete")
         else:
-            results['failed'].append(video_id)
+            results["failed"].append(video_id)
 
     # Print summary
     print("\n" + "=" * 80)
@@ -358,16 +359,16 @@ def main():
     print(f"Already processed: {len(results['skipped'])}")
     print(f"Failed: {len(results['failed'])}")
 
-    if results['failed']:
+    if results["failed"]:
         print("\nFailed videos:")
-        for vid_id in results['failed']:
+        for vid_id in results["failed"]:
             print(f"  - {vid_id}")
 
-    print(f"\nTranscripts saved to: {RAW_DATA_DIR}")
+    print(f"\nTranscripts saved to: {paths['raw_dir']}")
     print("\nNext steps:")
     print("  1. Review transcripts in data/raw/ (use .txt files to identify speakers)")
     print("  2. Update data/speaker_mapping.json with lant_speaker_id for each video")
-    print("  3. Run prepare_data.py to format for fine-tuning")
+    print("  3. Run lantbot-prepare to format for fine-tuning")
 
 
 if __name__ == "__main__":

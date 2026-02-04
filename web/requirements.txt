@@ -1,4 +1,4 @@
-# LantBot Web Application Dependencies
+# LantBot Web Application Dependencies (Lightweight)
 
 # Web framework
 flask>=3.0.0
@@ -9,9 +9,8 @@ flask-limiter>=3.5.0
 # Environment variables
 python-dotenv>=1.0.0
 
-# Tinker (for model inference)
-tinker
-tinker-cookbook
+# OpenAI client (for Tinker's OpenAI-compatible API)
+openai>=1.0.0
 
 # WSGI server for production
 gunicorn>=21.0.0

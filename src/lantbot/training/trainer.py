@@ -13,19 +13,24 @@ import random
 import time
 from datetime import datetime
 from pathlib import Path
+from typing import Dict, List, Optional
 
 from dotenv import load_dotenv
 
-from config import SYSTEM_PROMPT, TRAINING_CONFIG, LLAMA3_TOKENS, EOT_WEIGHT
+from lantbot.config import SYSTEM_PROMPT, TRAINING_CONFIG, LLAMA3_TOKENS, EOT_WEIGHT
+from lantbot.utils.youtube import get_project_root
 
-load_dotenv()
+# Check if tinker is available
+TINKER_AVAILABLE = False
+tinker = None
 
 try:
-    import tinker
+    import tinker as _tinker
+
+    tinker = _tinker
     TINKER_AVAILABLE = True
 except ImportError:
-    TINKER_AVAILABLE = False
-    print("Tinker not installed. Run: pip install tinker")
+    pass
 
 
 logging.basicConfig(level=logging.INFO)
@@ -38,16 +43,26 @@ RANDOM_SEED = 42
 CONFIG = TRAINING_CONFIG
 
 
-def load_training_data(path):
+def get_paths():
+    """Get project paths for training."""
+    project_root = get_project_root()
+    return {
+        "data_path": project_root / "data" / "processed" / "training_data.jsonl",
+        "log_path": Path(CONFIG["log_path"]),
+        "env_file": project_root / ".env",
+    }
+
+
+def load_training_data(path: Path) -> List[Dict]:
     """Load JSONL training data."""
     examples = []
-    with open(path, 'r', encoding='utf-8') as f:
+    with open(path, "r", encoding="utf-8") as f:
         for line in f:
             examples.append(json.loads(line))
     return examples
 
 
-def update_system_prompt(messages):
+def update_system_prompt(messages: List[Dict]) -> List[Dict]:
     """Replace the system prompt with our enhanced version."""
     updated = []
     for msg in messages:
@@ -58,7 +73,7 @@ def update_system_prompt(messages):
     return updated
 
 
-def messages_to_datum(messages, tokenizer, max_length):
+def messages_to_datum(messages: List[Dict], tokenizer, max_length: int):
     """
     Convert chat messages to Tinker Datum format.
 
@@ -67,9 +82,7 @@ def messages_to_datum(messages, tokenizer, max_length):
     """
     # Apply chat template
     text = tokenizer.apply_chat_template(
-        messages,
-        tokenize=False,
-        add_generation_prompt=False
+        messages, tokenize=False, add_generation_prompt=False
     )
 
     tokens = tokenizer.encode(text, add_special_tokens=False)
@@ -96,11 +109,13 @@ def messages_to_datum(messages, tokenizer, max_length):
                 dtype="int64",
                 shape=[len(target_tokens)],
             ),
-        }
+        },
     )
 
 
-def build_training_weights(messages, tokens, tokenizer):
+def build_training_weights(
+    messages: List[Dict], tokens: List[int], tokenizer
+) -> List[float]:
     """
     Build token-level weights. Train only on assistant responses.
     Includes the <|eot_id|> token with higher weight so model learns to stop.
@@ -139,7 +154,7 @@ def build_training_weights(messages, tokens, tokenizer):
     return weights
 
 
-def compute_val_loss(training_client, val_datums, batch_size):
+def compute_val_loss(training_client, val_datums: List, batch_size: int) -> float:
     """
     Compute validation loss without gradient updates.
     Uses forward pass only.
@@ -169,12 +184,12 @@ def compute_val_loss(training_client, val_datums, batch_size):
             total_weights += weights.sum().item()
 
     if total_weights == 0:
-        return float('nan')
+        return float("nan")
 
     return -total_weighted_logprobs / total_weights
 
 
-def train(config, data_path):
+def train(config: Dict, data_path: Path) -> Optional[object]:
     """Run the training loop with train/validation split."""
     if not TINKER_AVAILABLE:
         print("Error: Tinker not available. Install with: pip install tinker")
@@ -195,9 +210,18 @@ def train(config, data_path):
     metrics_file = log_path / "training_metrics.csv"
     write_header = not metrics_file.exists() or metrics_file.stat().st_size == 0
     if write_header:
-        with open(metrics_file, 'w', newline='') as f:
+        with open(metrics_file, "w", newline="") as f:
             writer = csv.writer(f)
-            writer.writerow(["timestamp", "epoch", "step", "train_loss", "val_loss", "learning_rate"])
+            writer.writerow(
+                [
+                    "timestamp",
+                    "epoch",
+                    "step",
+                    "train_loss",
+                    "val_loss",
+                    "learning_rate",
+                ]
+            )
     logger.info(f"Metrics will be appended to: {metrics_file}")
 
     # Load and prepare data
@@ -206,16 +230,17 @@ def train(config, data_path):
     logger.info(f"Loaded {len(examples)} examples")
 
     # Update system prompts with enhanced version
-    examples = [{"messages": update_system_prompt(ex["messages"]), "source": ex.get("source")}
-                for ex in examples]
+    examples = [
+        {"messages": update_system_prompt(ex["messages"]), "source": ex.get("source")}
+        for ex in examples
+    ]
 
     # Initialize Tinker
     logger.info(f"Initializing Tinker with model: {config['model_name']}")
     service_client = tinker.ServiceClient()
 
     training_client = service_client.create_lora_training_client(
-        base_model=config["model_name"],
-        rank=config["lora_rank"]
+        base_model=config["model_name"], rank=config["lora_rank"]
     )
 
     tokenizer = training_client.get_tokenizer()
@@ -250,12 +275,15 @@ def train(config, data_path):
     steps_per_epoch = len(train_datums) // batch_size
     total_steps = steps_per_epoch * num_epochs
 
-    logger.info(f"Training: {num_epochs} epochs, {steps_per_epoch} steps/epoch, {total_steps} total")
+    logger.info(
+        f"Training: {num_epochs} epochs, {steps_per_epoch} steps/epoch, {total_steps} total"
+    )
 
     # Training loop
     step = 0
-    best_val_loss = float('inf')
+    best_val_loss = float("inf")
     best_epoch = 0
+    current_lr = config["learning_rate"]
 
     for epoch in range(num_epochs):
         logger.info(f"\n{'='*60}")
@@ -271,7 +299,7 @@ def train(config, data_path):
             start_time = time.time()
 
             batch_start = batch_idx * batch_size
-            batch = train_datums[batch_start:batch_start + batch_size]
+            batch = train_datums[batch_start : batch_start + batch_size]
 
             # Cosine learning rate with warmup
             warmup_steps = min(50, total_steps // 10)
@@ -284,14 +312,13 @@ def train(config, data_path):
             current_lr = config["learning_rate"] * lr_mult
 
             adam_params = tinker.AdamParams(
-                learning_rate=current_lr,
-                beta1=0.9,
-                beta2=0.95,
-                eps=1e-8
+                learning_rate=current_lr, beta1=0.9, beta2=0.95, eps=1e-8
             )
 
             # Training step: forward, backward, optimize
-            fwd_bwd_future = training_client.forward_backward(batch, loss_fn="cross_entropy")
+            fwd_bwd_future = training_client.forward_backward(
+                batch, loss_fn="cross_entropy"
+            )
             optim_future = training_client.optim_step(adam_params)
 
             fwd_bwd_result = fwd_bwd_future.result()
@@ -310,7 +337,9 @@ def train(config, data_path):
 
             # Check for NaN/inf
             if math.isnan(batch_loss) or math.isinf(batch_loss):
-                logger.warning(f"Step {step}: Invalid loss detected ({batch_loss}). Skipping.")
+                logger.warning(
+                    f"Step {step}: Invalid loss detected ({batch_loss}). Skipping."
+                )
                 step += 1
                 continue
 
@@ -327,7 +356,11 @@ def train(config, data_path):
                 )
 
             # Periodic checkpoint
-            if config["save_every"] > 0 and step > 0 and step % config["save_every"] == 0:
+            if (
+                config["save_every"] > 0
+                and step > 0
+                and step % config["save_every"] == 0
+            ):
                 checkpoint_name = f"checkpoint_{step:05d}"
                 logger.info(f"Saving checkpoint: {checkpoint_name}")
                 training_client.save_state(name=checkpoint_name)
@@ -340,13 +373,24 @@ def train(config, data_path):
         logger.info("Computing validation loss...")
         val_loss = compute_val_loss(training_client, val_datums, batch_size)
 
-        logger.info(f"Epoch {epoch + 1} complete | Train Loss: {avg_train_loss:.4f} | Val Loss: {val_loss:.4f}")
+        logger.info(
+            f"Epoch {epoch + 1} complete | Train Loss: {avg_train_loss:.4f} | Val Loss: {val_loss:.4f}"
+        )
 
         # Log metrics to file
-        with open(metrics_file, 'a', newline='') as f:
+        with open(metrics_file, "a", newline="") as f:
             writer = csv.writer(f)
             timestamp = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
-            writer.writerow([timestamp, epoch + 1, step, f"{avg_train_loss:.6f}", f"{val_loss:.6f}", f"{current_lr:.2e}"])
+            writer.writerow(
+                [
+                    timestamp,
+                    epoch + 1,
+                    step,
+                    f"{avg_train_loss:.6f}",
+                    f"{val_loss:.6f}",
+                    f"{current_lr:.2e}",
+                ]
+            )
 
         # Save checkpoint for this epoch
         epoch_checkpoint_name = f"epoch_{epoch + 1:02d}"
@@ -364,19 +408,24 @@ def train(config, data_path):
     logger.info(f"Metrics saved to: {metrics_file}")
     logger.info(f"")
     logger.info(f"USE THIS CHECKPOINT: epoch_{best_epoch:02d}")
-    logger.info(f"Update create_sampler.py with the checkpoint path for epoch_{best_epoch:02d}")
+    logger.info(
+        f"Update create_sampler.py with the checkpoint path for epoch_{best_epoch:02d}"
+    )
 
     return training_client
 
 
 def main():
-    script_dir = Path(__file__).parent
-    project_dir = script_dir.parent
-    data_path = project_dir / "data" / "processed" / "training_data.jsonl"
+    """Main training entry point."""
+    paths = get_paths()
 
-    if not data_path.exists():
-        print(f"Error: Training data not found at {data_path}")
-        print("Run prepare_data.py first.")
+    # Load environment variables
+    if paths["env_file"].exists():
+        load_dotenv(paths["env_file"])
+
+    if not paths["data_path"].exists():
+        print(f"Error: Training data not found at {paths['data_path']}")
+        print("Run lantbot-prepare first.")
         return
 
     print("=" * 60)
@@ -396,7 +445,7 @@ def main():
     print("  - Self-described inciter")
     print("=" * 60 + "\n")
 
-    train(CONFIG, data_path)
+    train(CONFIG, paths["data_path"])
 
 
 if __name__ == "__main__":
