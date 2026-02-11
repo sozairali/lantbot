@@ -1,0 +1,26 @@
+# Experiment configuration template
+# Copy this file and fill in values for each experiment.
+
+experiment_name: ""
+description: ""
+
+# Models to compare (aliases from outputs/models.json)
+models:
+  style_only: ""       # e.g., "style-v1"
+  composed: ""         # e.g., "composed-v1"
+
+# Evaluation settings
+evaluation:
+  # Validation transcripts for KL divergence
+  validation_data: "data/processed/training_data.jsonl"
+  # Number of samples for analysis
+  num_samples: 100
+
+# SAE settings (Phase II)
+sae:
+  extraction_layer: 24  # Mid-to-late layer for residual stream
+  hidden_dim: 4096      # SAE hidden dimension
+  sparsity_penalty: 0.01
+
+# Output
+output_dir: "research/results/"

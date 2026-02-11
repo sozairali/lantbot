@@ -2,9 +2,8 @@
 Chat with the fine-tuned LantBot model.
 """
 
-import os
 import sys
-from typing import Dict, Optional
+from typing import Optional
 
 from dotenv import load_dotenv
 
@@ -27,23 +26,12 @@ except ImportError:
     pass
 
 
-# Model path from training - set via MODEL_PATH environment variable
-DEFAULT_MODEL_PATH = None  # Set MODEL_PATH env var after training
+def chat(name_or_path: Optional[str] = None):
+    """Interactive chat loop.
 
-
-def get_model_path() -> str:
-    """Get model path from environment variable."""
-    model_path = os.getenv("MODEL_PATH", DEFAULT_MODEL_PATH)
-    if not model_path:
-        raise ValueError(
-            "MODEL_PATH environment variable must be set.\n"
-            "After training, run lantbot-sampler to create a sampler and set MODEL_PATH to the output path."
-        )
-    return model_path
-
-
-def chat():
-    """Interactive chat loop."""
+    Args:
+        name_or_path: Model alias or tinker:// URI. If None, uses default.
+    """
     if not TINKER_AVAILABLE:
         print(
             "Error: Tinker not available. Install with: pip install tinker tinker-cookbook"
@@ -57,15 +45,10 @@ def chat():
     print("Type 'clear' to start a new conversation.")
     print("=" * 60 + "\n")
 
-    model_path = get_model_path()
+    from lantbot.inference.model_loader import load_model
 
-    # Initialize Tinker client
-    service_client = tinker.ServiceClient()
-
-    # Load the fine-tuned model
-    print(f"Loading model from: {model_path}...")
-    sampling_client = service_client.create_sampling_client(model_path=model_path)
-    tokenizer = sampling_client.get_tokenizer()
+    print("Loading model...")
+    sampling_client, tokenizer = load_model(name_or_path, backend="tinker")
     print("Model loaded!\n")
 
     # Conversation history
@@ -124,13 +107,13 @@ def chat():
         print(f"\nLant: {assistant_message['content']}\n")
 
 
-def single_query(question: str, model_path: Optional[str] = None) -> str:
+def single_query(question: str, name_or_path: Optional[str] = None) -> str:
     """
     Ask a single question and get a response.
 
     Args:
         question: The question to ask
-        model_path: Optional model path override
+        name_or_path: Model alias or tinker:// URI. If None, uses default.
 
     Returns:
         The model's response as a string
@@ -138,12 +121,9 @@ def single_query(question: str, model_path: Optional[str] = None) -> str:
     if not TINKER_AVAILABLE:
         return "Error: Tinker not available. Install with: pip install tinker tinker-cookbook"
 
-    if model_path is None:
-        model_path = get_model_path()
+    from lantbot.inference.model_loader import load_model
 
-    service_client = tinker.ServiceClient()
-    sampling_client = service_client.create_sampling_client(model_path=model_path)
-    tokenizer = sampling_client.get_tokenizer()
+    sampling_client, tokenizer = load_model(name_or_path, backend="tinker")
 
     messages = [
         {"role": "system", "content": SYSTEM_PROMPT},

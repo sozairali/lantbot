@@ -17,7 +17,13 @@ from typing import Dict, List, Optional
 
 from dotenv import load_dotenv
 
-from lantbot.config import SYSTEM_PROMPT, TRAINING_CONFIG, LLAMA3_TOKENS, EOT_WEIGHT
+from lantbot.config import (
+    SYSTEM_PROMPT,
+    TRAINING_CONFIG,
+    STAGE2_TRAINING_CONFIG,
+    LLAMA3_TOKENS,
+    EOT_WEIGHT,
+)
 from lantbot.utils.youtube import get_project_root
 
 # Check if tinker is available
@@ -189,16 +195,37 @@ def compute_val_loss(training_client, val_datums: List, batch_size: int) -> floa
     return -total_weighted_logprobs / total_weights
 
 
-def train(config: Dict, data_path: Path) -> Optional[object]:
-    """Run the training loop with train/validation split."""
-    if not TINKER_AVAILABLE:
-        print("Error: Tinker not available. Install with: pip install tinker")
-        return None
+def train(
+    config: Dict,
+    data_path: Path,
+    from_checkpoint: Optional[str] = None,
+) -> Optional[object]:
+    """
+    Run the training loop with train/validation split.
 
+    Args:
+        config: Training configuration dict.
+        data_path: Path to JSONL training data.
+        from_checkpoint: If provided, load weights from this tinker:// path
+            instead of starting fresh from base model. Use for Stage 2+ training.
+
+    Returns:
+        The training_client on success, None on failure.
+    """
+    # Fail fast: check tinker availability
+    if not TINKER_AVAILABLE:
+        raise ImportError("Tinker not available. Install with: pip install tinker")
+
+    # Fail fast: check API key
     api_key = os.getenv("TINKER_API_KEY")
     if not api_key:
-        print("Error: TINKER_API_KEY not found in environment")
-        return None
+        raise ValueError("TINKER_API_KEY environment variable must be set")
+
+    # Fail fast: validate checkpoint path format if provided
+    if from_checkpoint and not from_checkpoint.startswith("tinker://"):
+        raise ValueError(
+            f"from_checkpoint must be a tinker:// URI, got: {from_checkpoint}"
+        )
 
     # Set random seed for reproducibility
     random.seed(RANDOM_SEED)
@@ -235,13 +262,21 @@ def train(config: Dict, data_path: Path) -> Optional[object]:
         for ex in examples
     ]
 
-    # Initialize Tinker
-    logger.info(f"Initializing Tinker with model: {config['model_name']}")
+    # Initialize Tinker training client
     service_client = tinker.ServiceClient()
 
-    training_client = service_client.create_lora_training_client(
-        base_model=config["model_name"], rank=config["lora_rank"]
-    )
+    if from_checkpoint:
+        # Continue training from existing checkpoint (loads weights only, fresh optimizer)
+        logger.info(f"Loading weights from checkpoint: {from_checkpoint}")
+        training_client = service_client.create_training_client_from_state(
+            path=from_checkpoint
+        )
+    else:
+        # Fresh LoRA training from base model
+        logger.info(f"Initializing fresh LoRA from: {config['model_name']}")
+        training_client = service_client.create_lora_training_client(
+            base_model=config["model_name"], rank=config["lora_rank"]
+        )
 
     tokenizer = training_client.get_tokenizer()
     logger.info("Tokenizer loaded")
@@ -416,17 +451,19 @@ def train(config: Dict, data_path: Path) -> Optional[object]:
 
 
 def main():
-    """Main training entry point."""
+    """Main training entry point (Stage 1: fresh LoRA from base model)."""
     paths = get_paths()
 
     # Load environment variables
     if paths["env_file"].exists():
         load_dotenv(paths["env_file"])
 
+    # Fail fast: check training data exists
     if not paths["data_path"].exists():
-        print(f"Error: Training data not found at {paths['data_path']}")
-        print("Run lantbot-prepare first.")
-        return
+        raise FileNotFoundError(
+            f"Training data not found at {paths['data_path']}\n"
+            "Run lantbot-prepare first."
+        )
 
     print("=" * 60)
     print("LantBot Tinker Fine-tuning")
@@ -446,6 +483,57 @@ def main():
     print("=" * 60 + "\n")
 
     train(CONFIG, paths["data_path"])
+
+
+def train_stage2_main():
+    """Stage 2 training: Add knowledge from publications to tone-trained model."""
+    from lantbot.inference.model_loader import get_model_info
+
+    project_root = get_project_root()
+    env_file = project_root / ".env"
+    pub_data = project_root / "data" / "publications" / "training_data.jsonl"
+
+    if env_file.exists():
+        load_dotenv(env_file)
+
+    # Fail fast: check publications data exists
+    if not pub_data.exists():
+        raise FileNotFoundError(
+            f"Publications training data not found at {pub_data}\n"
+            "Run lantbot-generate-qa and lantbot-format-qa first."
+        )
+
+    # Fail fast: get Stage 1 checkpoint from model registry
+    stage1_model = get_model_info("style-v1-weights")
+    if not stage1_model:
+        raise ValueError(
+            "Model 'style-v1-weights' not found in registry.\n"
+            "Register Stage 1 checkpoint first with: lantbot-models register"
+        )
+
+    checkpoint_path = stage1_model["path"]
+
+    # Stage 2 config: lower LR, fewer epochs
+    stage2_config = {
+        **TRAINING_CONFIG,
+        "learning_rate": STAGE2_TRAINING_CONFIG["learning_rate"],
+        "num_epochs": STAGE2_TRAINING_CONFIG["num_epochs"],
+        "val_split": STAGE2_TRAINING_CONFIG["val_split"],
+    }
+
+    print("=" * 60)
+    print("LantBot Stage 2 Fine-tuning (Publications)")
+    print("=" * 60)
+    print(f"Base checkpoint: style-v1-weights")
+    print(f"  Path: {checkpoint_path}")
+    print(f"Learning Rate: {stage2_config['learning_rate']} (lower to preserve tone)")
+    print(f"Epochs: {stage2_config['num_epochs']} (fewer - adding knowledge)")
+    print(f"Training data: {pub_data}")
+    print("=" * 60)
+    print("\nAdding Lant's academic ideas to his conversational tone")
+    print("=" * 60 + "\n")
+
+    train(stage2_config, pub_data, from_checkpoint=checkpoint_path)
 
 
 if __name__ == "__main__":

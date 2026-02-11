@@ -1,0 +1,9 @@
+# Research-specific dependencies
+# Install with: pip install -r research/requirements.txt
+# (Assumes lantbot is already installed: pip install -e .)
+
+peft>=0.7.0
+torch>=2.0.0
+numpy>=1.24.0
+matplotlib>=3.7.0
+jupyter>=1.0.0

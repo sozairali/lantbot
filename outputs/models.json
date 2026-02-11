@@ -1,0 +1,38 @@
+{
+  "models": {
+    "style-v1": {
+      "path": "tinker://your-run-id:train:0/sampler_weights/lantbot_sampler",
+      "alias": "style-v1",
+      "base_model": "meta-llama/Llama-3.1-8B-Instruct",
+      "adapters": [
+        {
+          "name": "transcripts-lora",
+          "rank": 4,
+          "training_data": "data/processed/training_data.jsonl",
+          "checkpoint": "tinker://52163ac0-d777-539a-a507-4a2caf537672:train:0/weights/epoch_03",
+          "best_epoch": 3
+        }
+      ],
+      "composition": null,
+      "registered_at": "2026-02-10T09:17:53",
+      "notes": "Sampler for inference. Stage 1: tone from YouTube transcripts."
+    },
+    "style-v1-weights": {
+      "path": "tinker://52163ac0-d777-539a-a507-4a2caf537672:train:0/weights/epoch_03",
+      "alias": "style-v1-weights",
+      "base_model": "meta-llama/Llama-3.1-8B-Instruct",
+      "adapters": [
+        {
+          "name": "transcripts-lora",
+          "rank": 4,
+          "training_data": "data/processed/training_data.jsonl",
+          "best_epoch": 3
+        }
+      ],
+      "composition": null,
+      "registered_at": "2026-02-10T09:17:53",
+      "notes": "Raw weights checkpoint (epoch 3). Use style-v1 sampler for inference."
+    }
+  },
+  "default": "style-v1"
+}

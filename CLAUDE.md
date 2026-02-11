@@ -34,17 +34,22 @@ lantbot/
 │       │   ├── download.py         # YouTube audio download
 │       │   ├── transcribe.py       # WhisperX/diarization
 │       │   ├── extract.py          # YouTube transcript API
-│       │   └── prepare.py          # Training data preparation
+│       │   ├── prepare.py          # Training data preparation
+│       │   ├── publications.py     # Google Scholar scraping
+│       │   ├── qa_generator.py     # Generate Q&A from abstracts (parallel)
+│       │   └── qa_formatter.py     # Format Q&A to JSONL
 │       ├── training/
 │       │   ├── __init__.py
 │       │   ├── trainer.py          # Tinker fine-tuning
-│       │   └── sampler.py          # Sampler creation
+│       │   └── sampler.py          # Sampler creation + auto-registration
 │       ├── inference/
 │       │   ├── __init__.py
-│       │   └── chat.py             # Chat/inference logic
+│       │   ├── chat.py             # Chat/inference logic
+│       │   └── model_loader.py     # Model registry + load_model()
 │       └── utils/
 │           ├── __init__.py
-│           └── youtube.py          # Shared: extract_video_id(), get_project_root()
+│           ├── youtube.py          # Shared: extract_video_id(), get_project_root()
+│           └── parallel_llm.py     # Parallel LLM calls with rate limiting
 ├── scripts/                        # Thin CLI entry points
 │   ├── download.py                 # → lantbot.data.download
 │   ├── transcribe.py               # → lantbot.data.transcribe
@@ -52,24 +57,42 @@ lantbot/
 │   ├── prepare.py                  # → lantbot.data.prepare
 │   ├── train.py                    # → lantbot.training.trainer
 │   ├── sampler.py                  # → lantbot.training.sampler
-│   └── chat.py                     # → lantbot.inference.chat
-├── web/
-│   ├── app.py                      # Flask app (imports from lantbot.config)
+│   ├── chat.py                     # → lantbot.inference.chat
+│   ├── fetch_papers.py             # → lantbot.data.publications
+│   ├── generate_qa.py              # → lantbot.data.qa_generator
+│   ├── format_qa.py                # → lantbot.data.qa_formatter
+│   └── train_stage2.py             # → lantbot.training.trainer
+├── research/                       # Multi-LoRA composition research (separate from web)
+│   ├── README.md                   # Research plan: persona suppression analysis
+│   ├── requirements.txt            # Research-only deps (peft, torch, etc.)
+│   ├── notebooks/                  # Jupyter notebooks for exploration
+│   ├── scripts/                    # Research scripts (use load_model())
+│   ├── results/                    # Experiment outputs (gitignored)
+│   └── configs/                    # Experiment YAML configs
+├── web/                            # Flask web demo (standalone, no lantbot import)
+│   ├── app.py                      # Flask app (reads MODEL_PATH from env)
 │   ├── templates/index.html
 │   ├── static/
 │   ├── Dockerfile
 │   ├── fly.toml
 │   └── requirements.txt
 ├── tests/
-│   └── test_utils.py               # Basic tests
+│   ├── test_utils.py               # YouTube utilities, config
+│   ├── test_publications.py        # Publications pipeline
+│   ├── test_publications_integration.py
+│   ├── test_parallel_llm.py        # Parallel LLM utility
+│   └── test_model_loader.py        # Model registry and loader
 ├── data/
 │   ├── audio/                      # Downloaded audio files
 │   ├── raw/                        # Raw transcripts with speaker diarization
 │   ├── processed/                  # Formatted training data
+│   ├── publications/               # Paper metadata + generated Q&A
 │   ├── sources.txt                 # List of YouTube URLs processed
 │   └── speaker_mapping.json        # Maps speaker IDs to "lant" per video
 ├── docs/
-├── outputs/                        # Training logs and metrics
+├── outputs/
+│   ├── models.json                 # Model registry (tracked in git)
+│   └── tinker_training/            # Training logs and metrics
 ├── pyproject.toml                  # Modern Python packaging
 ├── requirements.txt                # Dev dependencies
 └── CLAUDE.md                       # This file
@@ -104,8 +127,12 @@ HF_TOKEN=your_huggingface_token           # For pyannote speaker diarization
 TINKER_API_KEY=your_tinker_api_key        # For fine-tuning and inference
 OPENAI_API_KEY=your_openai_key            # Optional, for question generation
 FLASK_SECRET_KEY=random_secret_key        # For web app sessions
-MODEL_PATH=tinker://path/to/your/sampler  # For inference
+MODEL_PATH=tinker://path/to/your/sampler  # For inference (or use model registry)
 ```
+
+**Note:** `MODEL_PATH` can be replaced by the model registry. After running
+`lantbot-sampler`, models are auto-registered in `outputs/models.json` and
+`load_model()` resolves them by alias.
 
 ## Running the Pipeline
 
@@ -117,7 +144,7 @@ python scripts/download.py
 python scripts/transcribe.py
 python scripts/prepare.py
 python scripts/train.py
-python scripts/sampler.py
+python scripts/sampler.py         # Auto-registers model in outputs/models.json
 python scripts/chat.py
 
 # Or using entry points (after pip install)
@@ -127,6 +154,12 @@ lantbot-prepare
 lantbot-train
 lantbot-sampler
 lantbot-chat
+
+# Model management
+lantbot-models list               # List registered models
+lantbot-models info <alias>       # Show model details
+lantbot-models set-default <alias>  # Change default model
+lantbot-models register <alias> <tinker://path>  # Manual registration
 ```
 
 ### Pipeline Steps
@@ -185,11 +218,40 @@ python app.py
 
 ## Coding Principles
 
+**MODULES SHOULD BE SHORT AND PRIORITIZE EXISTING UTILS. BEFORE WRITING NEW CODE, CHECK `src/lantbot/utils/` AND `src/lantbot/config.py` FOR EXISTING FUNCTIONALITY.**
+
 **Package-Based Architecture**
 - All logic lives in `src/lantbot/` as proper Python modules
 - Scripts in `scripts/` are thin wrappers that import from the package
 - Single source of truth: `src/lantbot/config.py` for all configuration
 - Shared utilities: `src/lantbot/utils/` for common functions
+
+**Idempotency**
+- Scripts should be safe to run multiple times without side effects
+- Check if output already exists before processing (skip already-processed files)
+- Use atomic operations where possible (write to temp file, then rename)
+- Delete/overwrite cleanly rather than appending or duplicating
+
+**Separation of Concerns**
+- Each module has ONE clear responsibility
+- `data/` handles data collection and preparation
+- `training/` handles model fine-tuning
+- `inference/` handles chat and querying
+- `utils/` contains shared helpers used across modules
+- Don't mix concerns: a data module shouldn't contain inference logic
+
+**Reproducibility**
+- Use fixed random seeds (e.g., `RANDOM_SEED = 42` in trainer.py)
+- Log all parameters and configuration used
+- Save outputs with timestamps or version identifiers
+- Track data sources in `data/sources.txt`
+
+**Fail Fast and Explicitly**
+- Validate inputs at the start of functions
+- Raise clear exceptions with actionable error messages
+- Check for required environment variables early (not when first used)
+- Don't silently continue with missing or invalid data
+- Example: `if not api_key: raise ValueError("TINKER_API_KEY not found in environment")`
 
 **Import Pattern**
 ```python
@@ -220,6 +282,34 @@ All configuration lives in `src/lantbot/config.py`:
 - `TOPIC_SHIFT_MARKERS`, `COMPLETION_MARKERS`, `CONTINUATION_MARKERS` - Discourse markers
 - `LLAMA3_TOKENS` - Special token IDs
 - `EOT_WEIGHT` - Weight for end-of-turn token during training
+- `TINKER_API_BASE` - Tinker OpenAI-compatible API URL
+- `MODEL_REGISTRY_FILENAME` - Path to model registry JSON
+
+## Model Registry
+
+Models are tracked in `outputs/models.json`. Each entry stores:
+- `path` - tinker:// sampler URI
+- `adapters` - ordered list of LoRA adapters (name, rank, checkpoint, metrics)
+- `composition` - how adapters are combined: `null`, `"sequential"`, `"parallel"`, `"merged"`
+
+**Loading models:**
+```python
+from lantbot.inference.model_loader import load_model
+
+# By alias (from registry)
+client, path = load_model("style-v1", backend="openai")
+
+# By raw path
+client, path = load_model("tinker://...", backend="openai")
+
+# For research (native SDK, raw logits)
+sampling_client, tokenizer = load_model("style-v1", backend="tinker")
+
+# Default model (MODEL_PATH env var → registry default)
+client, path = load_model()
+```
+
+**Resolution order:** alias lookup → raw path passthrough → `MODEL_PATH` env var → registry default.
 
 ## Key Technical Decisions
 
@@ -240,6 +330,13 @@ pytest tests/ -v
 # Or run specific test file
 python -m pytest tests/test_utils.py -v
 ```
+
+## Research
+
+The `research/` folder contains multi-LoRA composition research (see `research/README.md`).
+It is completely separate from the web app. Research scripts use `load_model(alias, backend="tinker")`
+to access models by registry alias. Research dependencies are NOT part of the `lantbot` package —
+install them separately with `pip install -r research/requirements.txt`.
 
 ## Next Steps: Publications Pipeline
 

@@ -53,12 +53,16 @@ web = [
     "gunicorn>=21.0.0",
     "openai>=1.0.0",
 ]
+publications = [
+    "scholarly>=1.7.0",
+    "openai>=1.0.0",
+]
 dev = [
     "pytest>=7.0.0",
     "black>=24.0.0",
 ]
 all = [
-    "lantbot[data,training,inference,web,dev]",
+    "lantbot[data,training,inference,web,publications,dev]",
 ]
 
 [project.scripts]
@@ -69,6 +73,11 @@ lantbot-prepare = "lantbot.data.prepare:main"
 lantbot-train = "lantbot.training.trainer:main"
 lantbot-sampler = "lantbot.training.sampler:main"
 lantbot-chat = "lantbot.inference.chat:main"
+lantbot-fetch-papers = "lantbot.data.publications:main"
+lantbot-generate-qa = "lantbot.data.qa_generator:main"
+lantbot-format-qa = "lantbot.data.qa_formatter:main"
+lantbot-train-stage2 = "lantbot.training.trainer:train_stage2_main"
+lantbot-models = "lantbot.inference.model_loader:cli_main"
 
 [tool.hatch.build.targets.wheel]
 packages = ["src/lantbot"]

@@ -162,3 +162,76 @@ LLAMA3_TOKENS = {
 # Weight multiplier for EOS token during training
 # Instruct models already know how to stop, so keep this moderate
 EOT_WEIGHT = 2.0
+
+
+# =============================================================================
+# PUBLICATIONS Q&A GENERATION SETTINGS
+# =============================================================================
+
+QA_CONFIG = {
+    "model": "gpt-5-mini",
+    "temperature": 0.2,  # Low temp for factual accuracy
+    "max_tokens": 4000,  # Reasoning models need headroom for thinking tokens
+}
+
+QA_RATE_LIMITS = {
+    "rpm": 500,  # Requests per minute
+    "tpm": 200_000,  # Tokens per minute
+    "max_concurrency": 10,  # Simultaneous requests
+}
+
+QA_PROMPT_TEMPLATE = """Create a conversational Q&A about this academic paper based on its abstract.
+
+PAPER TITLE: {title}
+PAPER YEAR: {year}
+AUTHORS: {authors}
+
+ABSTRACT:
+{abstract}
+
+Generate 2-4 Q&A pairs that form a natural conversation. Each question must:
+- Reference the paper by title or content (not generic questions)
+- Build on the previous answer
+
+Structure:
+1. First question: Reference the paper title. Example: "In '{title}', what argument do you make?"
+2. Second question: Follow up on the argument from Answer 1. Example: "What findings did you have to support [specific argument from Answer 1]?"
+3. Third question (if applicable): Dig into methodology or implications, referencing specifics from prior answers.
+4. Fourth question (if applicable): Ask about broader significance, referencing a specific claim.
+
+CONSTRAINTS:
+- Every answer must come from the abstract - do NOT add information not present
+- If the methodology or implications cannot be deduced from the abstract, answer "I'd have to refer you to the paper itself for that level of detail"
+- Keep answers factual and direct (100-200 words each)
+- Use first person ("In this paper, we found...", "Our analysis showed...")
+- Questions must NOT be generic - they must reference the paper title or content from previous answers
+
+Format your response as JSON:
+{{"qa_pairs": [
+  {{"question": "...", "answer": "..."}},
+  ...
+]}}"""
+
+
+# =============================================================================
+# STAGE 2 TRAINING SETTINGS (Publications)
+# =============================================================================
+
+STAGE2_TRAINING_CONFIG = {
+    "learning_rate": 5e-7,  # Lower than Stage 1 to preserve tone
+    "num_epochs": 2,  # Fewer epochs - adding knowledge, not overwriting
+    "batch_size": 4,
+    "val_split": 0.15,
+}
+
+
+# =============================================================================
+# TINKER API SETTINGS
+# =============================================================================
+
+TINKER_API_BASE = (
+    "https://tinker.thinkingmachines.dev/services/tinker-prod/oai/api/v1"
+)
+
+# Model registry file path (relative to project root)
+MODEL_REGISTRY_FILENAME = "outputs/models.json"

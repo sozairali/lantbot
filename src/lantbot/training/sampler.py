@@ -38,7 +38,9 @@ LORA_RANK = TRAINING_CONFIG["lora_rank"]
 
 
 def create_sampler(
-    training_checkpoint: Optional[str] = None, sampler_name: str = "lantbot_sampler"
+    training_checkpoint: Optional[str] = None,
+    sampler_name: str = "lantbot_sampler",
+    alias: Optional[str] = None,
 ) -> Tuple[Optional[object], Optional[str]]:
     """
     Convert a training checkpoint to a sampler checkpoint.
@@ -47,6 +49,7 @@ def create_sampler(
         training_checkpoint: Path to the Tinker training checkpoint.
             If not provided, uses TRAINING_CHECKPOINT environment variable.
         sampler_name: Name for the sampler checkpoint
+        alias: Registry alias for the model. Defaults to sampler_name.
 
     Returns:
         Tuple of (sampling_client, sampler_path) or (None, None) if failed
@@ -102,8 +105,25 @@ def create_sampler(
     print("4. Creating sampling client...")
     sampling_client = service_client.create_sampling_client(model_path=sampler_path)
 
-    print("\nDone! Add this to your .env file:")
-    print(f'MODEL_PATH="{sampler_path}"')
+    # Step 4: Auto-register in model registry
+    from lantbot.inference.model_loader import register_model
+
+    model_alias = alias or sampler_name
+    register_model(
+        alias=model_alias,
+        path=sampler_path,
+        base_model=BASE_MODEL,
+        adapters=[
+            {
+                "name": model_alias,
+                "rank": LORA_RANK,
+                "checkpoint": training_checkpoint,
+            }
+        ],
+        set_default=True,
+    )
+    print(f"\nRegistered as '{model_alias}' in outputs/models.json (set as default)")
+    print(f'You can also set MODEL_PATH="{sampler_path}" in your .env file')
 
     return sampling_client, sampler_path
 

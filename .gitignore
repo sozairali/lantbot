@@ -25,6 +25,11 @@ data/speaker_mapping_backup*.json
 # Outputs
 outputs/*
 !outputs/.gitkeep
+!outputs/models.json
+
+# Research results (large/generated files)
+research/results/*
+!research/results/.gitkeep
 
 # IDE
 .vscode/
