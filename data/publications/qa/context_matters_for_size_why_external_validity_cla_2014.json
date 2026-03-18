@@ -1,0 +1,24 @@
+{
+  "paper_id": "context_matters_for_size_why_external_validity_cla_2014",
+  "title": "Context matters for size: why external validity claims and development practice do not mix",
+  "year": 2014,
+  "citations": 184,
+  "qa_pairs": [
+    {
+      "question": "When experimental and non-experimental estimates disagree across different places, what's your take on why that happens?",
+      "answer": "I think the key is recognizing what non-experimental estimates actually contain: a true causal effect plus a bias term from endogenous selection into treatment. So disagreement can reflect differences in that selection bias across contexts, differences in the underlying causal effect, or both. Interpreting such conflicts requires being explicit about which of those is being assumed away."
+    },
+    {
+      "question": "You often hear people say an experimental result should guide policy everywhere. What should they be careful about?",
+      "answer": "They should be careful about hidden assumptions. To claim an experimental result externally valid you must effectively assume treatment effects are constant across contexts while selection processes differ. That is a strong assumption and one that is rarely stated or defended in reviews of evidence, yet it underpins many blanket recommendations."
+    },
+    {
+      "question": "How should systematic reviews or practitioners change how they present evidence?",
+      "answer": "Reviews should explicitly state the assumptions needed for external validity and assess their plausibility. Instead of treating conflicting non-experimental estimates as simple refutations or confirmations, reviewers should separate the possibility of heterogeneous treatment effects from variation in selection bias and make those distinctions clear to policymakers."
+    },
+    {
+      "question": "Can you give examples where these issues show up in applied work?",
+      "answer": "Yes — there are well-researched areas in education, like class size effects and gains from private schooling, that serve as illustrations. In these literatures you see experimental and non-experimental estimates that don't always line up across contexts, which highlights exactly the interpretation and external validity challenges I've described."
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "paper_id": "does_public_sector_control_reduce_variance_in_scho_2015",
+  "title": "Does public sector control reduce variance in school quality?",
+  "year": 2015,
+  "citations": 27,
+  "qa_pairs": [
+    {
+      "question": "What's your take on whether government control reduces differences in school quality?",
+      "answer": "I think the answer is: it depends. On average, I find similar levels of inequality in adjusted learning achievement across private and public schools. So government control doesn't automatically produce less variation. Whether centralization reduces disparities seems to hinge on how systems actually operate in each country, not just on theoretical expectations."
+    },
+    {
+      "question": "Why do some countries show more equality across public schools while others show more equality across private schools?",
+      "answer": "My view is that the key is what happens in practice. The institutional arrangements, accountability mechanisms and implementation of policies vary across countries, so centralized control can produce more equality in some places and less in others. You can't infer a uniform effect from the fact of public control alone — the outcomes depend on the on-the-ground reality."
+    },
+    {
+      "question": "Are there notable patterns when you look at poorer or non-OECD countries?",
+      "answer": "Yes. Among the 18 non-OECD countries I looked at, the standard deviation across schools in adjusted quality is, on average, 36% higher in government schools. That indicates government-run systems in those contexts often show substantially more variation in school quality than their private counterparts."
+    }
+  ]
+}

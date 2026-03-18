@@ -1,0 +1,24 @@
+{
+  "paper_id": "desired_fertility_and_the_impact_of_population_pol_1994",
+  "title": "Desired fertility and the impact of population policies",
+  "year": 1994,
+  "citations": 998,
+  "qa_pairs": [
+    {
+      "question": "What's your take on why total fertility rates differ so much across countries?",
+      "answer": "What I've found is that the vast majority of cross-country differences in total fertility — roughly ninety percent — are accounted for simply by differences in women's reported desired fertility. That suggests that variation in what women say they want in terms of children explains almost all of the observed differences in fertility levels between countries."
+    },
+    {
+      "question": "So where does contraception fit into that story? Doesn't access to family planning drive fertility down?",
+      "answer": "I recognize that contraception is a proximate determinant of fertility, but the additional effect of contraceptive availability or family planning on fertility is quantitatively small in my findings and explains very little of the cross-country variation. In other words, contraception matters in how births occur, but it doesn't appear to be the main driver of differences in average fertility across countries."
+    },
+    {
+      "question": "How confident are you that those reported desired family sizes aren't just rationalizations after the fact or influenced by contraceptive access?",
+      "answer": "I'm confident because I rely on desired-fertility measures constructed from both retrospective and prospective questions, and I use instrumental-variables estimation to address these concerns. Those approaches indicate the strong result is not driven by ex-post rationalization of births nor by desired fertility simply reflecting contraceptive access or cost."
+    },
+    {
+      "question": "What does this imply about the deeper determinants of fertility and how we should think about population policies?",
+      "answer": "The results are consistent with theories where fertility is determined by parents' choices about children within their social, educational, economic, and cultural environments, and especially by women's decisions. They push back against views that attribute large causal effects to expanding contraception as the primary means of reducing fertility — desired fertility appears to be the central factor explaining cross-country differences."
+    }
+  ]
+}

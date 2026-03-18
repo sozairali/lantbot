@@ -1,0 +1,20 @@
+{
+  "paper_id": "weak_links_in_the_chain_a_diagnosis_of_health_poli_2000",
+  "title": "Weak links in the chain: a diagnosis of health policy in poor countries",
+  "year": 2000,
+  "citations": 697,
+  "qa_pairs": [
+    {
+      "question": "What's your take on why primary health care programs in many developing countries haven't produced the health gains people expected, even when governments spend money on services?",
+      "answer": "I think the disappointing results come down to two weak links between spending and outcomes. First, institutional capacity matters — if the health system can't actually deliver services, then money, even when spent on the right inputs, yields little in terms of real provision. Second, the impact of government services depends on how large the underlying market failures are. Where market failures are mild, government provision has less potential to change outcomes, so spending can have limited effect."
+    },
+    {
+      "question": "When you talk about institutional capacity as a weak link, what do you mean and why does it matter so much?",
+      "answer": "By institutional capacity I mean the system’s ability to turn resources into delivered services: staff, management, logistics and oversight. If those capacities are inadequate, budgets simply don’t translate into actual care reaching people. So even well-intentioned spending on appropriate services can result in little or no improvement in health status when the delivery chain is broken."
+    },
+    {
+      "question": "Given the role of market failures, how should governments think about which health services to provide or finance?",
+      "answer": "I believe governments should consider the severity of market failures when deciding where to intervene. Government services have the greatest potential where market failures are most severe. The evidence I focus on suggests market failures are least severe for relatively inexpensive curative services — and those services often consume the bulk of primary care budgets — so the net public benefit from funding those services may be smaller than policymakers expect."
+    }
+  ]
+}

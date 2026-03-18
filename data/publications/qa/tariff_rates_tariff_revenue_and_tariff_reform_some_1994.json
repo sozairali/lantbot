@@ -1,0 +1,24 @@
+{
+  "paper_id": "tariff_rates_tariff_revenue_and_tariff_reform_some_1994",
+  "title": "Tariff rates, tariff revenue, and tariff reform: some new facts",
+  "year": 1994,
+  "citations": 257,
+  "qa_pairs": [
+    {
+      "question": "What's your take on the relationship between statutory tariff rates and the tariffs actually collected at the border?",
+      "answer": "What I've found is that the official ad valorem tariff rates and the collected rates — the ratio of tariff revenue to import value — are only weakly related for individual items. I looked at cases like Jamaica, Kenya and Pakistan and the pattern holds: the number printed in the tariff schedule often tells you little about the effective rate that shows up in revenue data."
+    },
+    {
+      "question": "You mentioned variation around official rates — can you explain that pattern a bit more?",
+      "answer": "The dispersion of collected rates around the official rate grows as the official rate rises. In other words, items with higher statutory rates show much more variability in what is actually collected than items with low statutory rates. That increased spread is a clear empirical regularity in the data I examined."
+    },
+    {
+      "question": "If a government raises its statutory rates across the board, do collected rates move up proportionally?",
+      "answer": "No. On average collected rates increase much less than official rates. Raising the statutory ad valorem rate does not translate one-for-one into higher collected rates; the revenue-to-import-value ratio tends to rise by a smaller amount than the printed tariff increase."
+    },
+    {
+      "question": "Is the relation between official and collected rates the same at all tariff levels, or does it change?",
+      "answer": "The relation is nonlinear: the slope linking official rates to collected rates is lower at higher levels of the official rate. Put simply, as statutory rates get larger, increases in the official rate are associated with progressively smaller increases in the collected rate."
+    }
+  ]
+}

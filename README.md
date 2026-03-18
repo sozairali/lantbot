@@ -241,21 +241,21 @@ See `docs/WEBAPP_DEPLOYMENT_PLAN.md` for detailed deployment instructions.
 
 ## Current Status
 
-- 30+ YouTube videos processed
-- ~2MB of training data prepared
-- Model fine-tuned and deployed
+- 30+ YouTube videos processed, transcribed, and prepared as training data
+- **style-v1**: LoRA fine-tuned on YouTube transcripts — captures Lant's tone and speaking style
+- **knowledge-v1**: LoRA fine-tuned on publications Q&A — captures Lant's academic ideas
+- Both LoRAs trained independently from base Llama 3.1-8B-Instruct
 - Web interface operational
 
-## Next Steps: Publications Pipeline
+## Next Steps: LoRA Composition
 
-The next phase will supplement the training data with content from Lant Pritchett's ~280 academic publications:
+The two adapters are trained separately and will be merged locally using linear interpolation with Frobenius norm scaling. The goal is to find the ratio that best balances speaking style and academic substance:
 
-1. **Fetch publications** from Google Scholar
-2. **Extract text** from PDFs
-3. **Generate dialogues** - Use an LLM to create podcast-style conversations discussing each paper
-4. **Combine with transcripts** - Merge synthetic dialogues with real lecture transcripts
+```
+style:knowledge ratios to test: 100/0, 90/10, 80/20, 70/30, 60/40, 50/50, ...
+```
 
-This will capture the substantive ideas from Lant's academic work while preserving the conversational style learned from lectures. See `docs/PUBLICATIONS_PIPELINE_PLAN.md` for the detailed plan.
+See `research/README.md` for the full evaluation methodology.
 
 ## Disclaimer
 

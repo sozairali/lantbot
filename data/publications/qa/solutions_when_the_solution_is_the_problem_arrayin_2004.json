@@ -1,0 +1,24 @@
+{
+  "paper_id": "solutions_when_the_solution_is_the_problem_arrayin_2004",
+  "title": "Solutions when the solution is the problem: Arraying the disarray in development",
+  "year": 2004,
+  "citations": 1041,
+  "qa_pairs": [
+    {
+      "question": "What's your take on why efforts to provide basic public services in developing countries so often fail to deliver reliably?",
+      "answer": "I think the persistent — though not universal — failures reflect two linked dynamics. Large bureaucracies tend to discount decisions that are inherently discretionary and transaction-intensive because those choices are hard to codify and control. At the same time, there is a widespread belief that simply copying the institutional form of modern bureaucracies, since they underlie rich-country prosperity today, is the surest path to development. Those two forces together help explain why many service-delivery efforts fall short."
+    },
+    {
+      "question": "When you say bureaucracies 'discount' discretionary, transaction-intensive decisions, what do you mean and why does that matter?",
+      "answer": "What I mean is that large hierarchical organizations prioritize rules and procedures that can be standardized and monitored. Decisions that require judgment, negotiation, and lots of transactions resist standardization, so they get sidelined or handled poorly. That matters because many core public-service interactions are exactly of that non-codifiable, transaction-heavy kind, and sidelining them undermines effective delivery."
+    },
+    {
+      "question": "If modern bureaucratic forms are associated with prosperity, why do you think copying them can be problematic in developing contexts?",
+      "answer": "I recognize why policymakers reach for them: there are good reasons to look to institutions that accompany rich-country success. But I also see problematic reasons — an assumption that form alone will produce function. Simply transplanting bureaucratic structures neglects how those structures treat discretionary, transaction-intensive tasks and thus can reproduce persistent delivery failures rather than solve them."
+    },
+    {
+      "question": "How should we view recent pushes for more participatory approaches in public service delivery?",
+      "answer": "I view contemporary debates about participatory approaches through the lens of those two dynamics. Calls for participation are best understood as responses to the limits of large, rule-bound bureaucracies and to the hesitation about whether institutional mimicry alone will generate results. In other words, thinking about participation makes most sense when you see it as addressing the kinds of discretionary, transaction-heavy decisions that standard bureaucratic forms tend to discount."
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "paper_id": "eating_like_which_joneses_an_iterative_solution_to_2001",
+  "title": "Eating like which “Joneses?” An iterative solution to the choice of a poverty line “reference group”",
+  "year": 2001,
+  "citations": 93,
+  "qa_pairs": [
+    {
+      "question": "What's your take on the way poverty lines are usually constructed?",
+      "answer": "I think the commonly used approach leaves an important methodological gap: it prescribes how to assemble a food basket but doesn't pin down which population you should use to define that basket. That choice of reference population is often left to the analyst, which means the poverty line can end up depending on that discretion rather than being fully determined by the method itself."
+    },
+    {
+      "question": "Why does the choice of reference population matter so much in practice?",
+      "answer": "Because the 'quality' of the food basket—measured as food expenditures per calorie—tends to rise sharply with income. That means the real income level of whatever group you use as the reference has a direct effect on the calculated poverty line. Different reference groups with different incomes can produce noticeably different poverty lines."
+    },
+    {
+      "question": "How would you choose the reference group to avoid that arbitrariness?",
+      "answer": "I favor centering the reference group on the poverty line itself. In other words, the population used to define the food basket should be centered around the income level that ends up being the poverty line, so the reference group is directly tied to the concept being measured rather than selected arbitrarily."
+    },
+    {
+      "question": "But isn't there a circularity problem if the reference group is defined around the poverty line?",
+      "answer": "Yes, there is an obvious circularity. To resolve it I use an iterative approach: start with an initial guess for the poverty line, define the reference group around that guess, compute a new poverty line from that group's basket, and repeat until it converges. That iterative procedure provides a methodological anchor and thereby fixes the reference group."
+    }
+  ]
+}

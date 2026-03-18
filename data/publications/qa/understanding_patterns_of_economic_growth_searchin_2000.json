@@ -1,0 +1,20 @@
+{
+  "paper_id": "understanding_patterns_of_economic_growth_searchin_2000",
+  "title": "Understanding patterns of economic growth: searching for hills among plateaus, mountains, and plains",
+  "year": 2000,
+  "citations": 1017,
+  "qa_pairs": [
+    {
+      "question": "How would you describe the long-run path of GDP per capita in a country like the United States?",
+      "answer": "I see it as a reasonably stable exponential trend punctuated by modest cyclical deviations. Graphically it's like a modestly sloping, slightly bumpy hill — steady upward movement over time, aside from notable interludes such as the Great Depression."
+    },
+    {
+      "question": "Can you generalize that characterization to developing countries as well?",
+      "answer": "No. What holds for the United States — and for other OECD countries — does not hold for most developing countries. A single time trend rarely captures their evolution: growth rates are unstable over time, and that instability is large relative to both the average level of growth and the variance you observe across countries."
+    },
+    {
+      "question": "Given that instability, what kinds of growth patterns actually show up in developing countries?",
+      "answer": "You see a variety of distinct patterns. Some developing countries manage steady growth — what I would call hills or even steep hills — while others experience episodes of rapid growth that are followed by stagnation. The diversity of these trajectories means you can't treat them as variations around one common trend."
+    }
+  ]
+}

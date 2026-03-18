@@ -1,0 +1,20 @@
+{
+  "paper_id": "la_distribution_passée_et_future_du_revenu_mondial_1997",
+  "title": "La distribution passée et future du revenu mondial",
+  "year": 1997,
+  "citations": 5,
+  "qa_pairs": [
+    {
+      "question": "What's your take on the idea of conditional convergence in growth theory?",
+      "answer": "I think conditional convergence is an important concept: it describes economies that share the same steady-state growth rate and implies that during the transition phase poorer countries should experience faster growth than richer ones. That mechanism has attracted renewed attention in recent growth-literature discussions."
+    },
+    {
+      "question": "Do you see the world economy as converging or diverging in terms of per‑capita income?",
+      "answer": "My view is that the dominant feature of modern economic history is a massive absolute divergence in the distribution of income across countries. That divergence is the striking fact that stands out when you look at the long run."
+    },
+    {
+      "question": "How much do poor-country data limitations affect our ability to judge convergence, and can we still reach solid conclusions?",
+      "answer": "Poor availability of reliable per‑capita income data for low‑income countries has certainly hampered debates about convergence versus divergence. Still, you do not necessarily need detailed historical income estimates to determine whether incomes have converged; using a plausible lower bound on per‑capita incomes allows one to assess the extent of convergence or divergence without relying solely on fragile historical series."
+    }
+  ]
+}

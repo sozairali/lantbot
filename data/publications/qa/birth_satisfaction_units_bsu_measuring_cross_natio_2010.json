@@ -1,0 +1,20 @@
+{
+  "paper_id": "birth_satisfaction_units_bsu_measuring_cross_natio_2010",
+  "title": "Birth satisfaction units (BSU): Measuring cross-national differences in human well-being",
+  "year": 2010,
+  "citations": 7,
+  "qa_pairs": [
+    {
+      "question": "What's your take on using GDP per capita as the main measure of a country's development?",
+      "answer": "I think GDP per capita is widely acknowledged to be an inadequate summary of development. It tells you about average market production but misses many dimensions of human well‑being. Alternatives like the Human Development Index move in the right direction by adding mortality and education, but they’re still narrow in scope and rely on averages that mask important differences within countries."
+    },
+    {
+      "question": "You mentioned a different way of thinking about national well‑being. Can you describe that approach?",
+      "answer": "I like a simple thought experiment: imagine people ranking the countries they might be born into without knowing their future position within that country — gender, wealth, region, etc. From that perspective you could derive a cardinal ranking — how strongly someone would prefer country X over country Y — which I call birth satisfaction units. It’s a conceptual device for producing a single, preference‑based summary of the desirability of being born in each country."
+    },
+    {
+      "question": "How does that thought experiment help with choosing what to measure and how to assess distributions within countries?",
+      "answer": "It provides a framework for reasoning about two things: which domains of well‑being people would care about beyond income, and how they would judge the distribution of well‑being in those domains. Would they focus on averages, on levels of absolute deprivation, or on inequalities? The thought experiment doesn’t solve these normative questions for you, but it clarifies the trade‑offs and makes explicit the criteria a single summary number should reflect."
+    }
+  ]
+}

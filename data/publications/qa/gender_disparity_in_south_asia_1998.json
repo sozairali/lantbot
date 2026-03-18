@@ -1,0 +1,24 @@
+{
+  "paper_id": "gender_disparity_in_south_asia_1998",
+  "title": "Gender disparity in South Asia",
+  "year": 1998,
+  "citations": 14,
+  "qa_pairs": [
+    {
+      "question": "What's your take on how South Asia compares to the rest of the world on gender disparity in health and education?",
+      "answer": "I think the situation in South Asia is striking: the level of gender disparities in health and education outcomes for girls is the highest in the world. Those gaps are larger than what we see in other regions when you look at comparable indicators."
+    },
+    {
+      "question": "How did you measure those differences so you could compare countries and subnational units?",
+      "answer": "I created a comparable dataset by bringing together Demographic and Health Survey data from over 50 countries and the National Family Health Surveys for individual Indian states. That made it possible to construct consistent indicators of gender disparity across both countries and subnational units."
+    },
+    {
+      "question": "You mentioned variation within South Asia — how big are those differences inside countries like India and Pakistan?",
+      "answer": "The variation is huge. Even within South Asia, and within India or Pakistan, gender disparity differs markedly. In fact, differences among Indian states or among Pakistani provinces are typically larger than the differences you see between countries around the world."
+    },
+    {
+      "question": "Can you give an example of those extreme within-country differences?",
+      "answer": "Yes. For child mortality by sex the contrast is extreme: in one Indian state the ratio of female to male child mortality is worse than in any country in the world, while in another state it is lower than in all but three countries. That illustrates how much heterogeneity can exist within a single nation."
+    }
+  ]
+}

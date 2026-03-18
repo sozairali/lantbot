@@ -1,0 +1,24 @@
+{
+  "paper_id": "the_effect_of_household_wealth_on_educational_atta_1999",
+  "title": "The effect of household wealth on educational attainment: evidence from 35 countries",
+  "year": 1999,
+  "citations": 1502,
+  "qa_pairs": [
+    {
+      "question": "When standard income or expenditure data aren't available, how do you measure household wealth for studying children's schooling?",
+      "answer": "I rely on the durable assets households report and use a statistical index to summarize them into a long‑run wealth proxy. Concretely, I take the asset information households provide and construct a single wealth score using principal components — it gives a consistent way to rank households when income or consumption measures are missing."
+    },
+    {
+      "question": "What patterns do you see in enrollment and educational attainment between children from richer and poorer households?",
+      "answer": "What I see is that enrollment profiles of poor children vary substantially across countries but fall into clear regional patterns. In some regions the poor reach nearly universal enrollment in first grade but then drop out in large numbers, producing low overall attainment — that pattern is typical of many South American cases. In other regions, notably parts of South Asia and Western/Central Africa, poor children often never enroll at all."
+    },
+    {
+      "question": "Given these differences, should we expect the same kind of policies to work everywhere?",
+      "answer": "I think it's important to recognize that the enrollment trajectories are not uniform. Because poor children in some regions get into school but leave early while in others they don't enroll at all, a one‑size‑fits‑all response is unlikely to be appropriate. The distinct regional patterns suggest different challenges in getting children into school and keeping them there."
+    },
+    {
+      "question": "You mentioned variation across countries — how pronounced are those differences?",
+      "answer": "The differences are quite large. There are enormous disparities across countries in how enrollment and attainment look for rich versus poor households, and those disparities are what generate the different regional patterns I described."
+    }
+  ]
+}

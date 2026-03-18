@@ -1,0 +1,24 @@
+{
+  "paper_id": "the_policy_irrelevance_of_the_economics_of_educati_2009",
+  "title": "The policy irrelevance of the economics of education: is ‘normative as positive’just useless, or worse",
+  "year": 2009,
+  "citations": 32,
+  "qa_pairs": [
+    {
+      "question": "What's your take on what matters most for long‑run improvements in human well‑being when it comes to education?",
+      "answer": "I think nothing is more important than a high‑quality basic education for every child. That goal has been central to development thinking for a long time, and promoting it effectively requires not just good programs but a serviceable positive model of how education policy actually comes about — a coherent causal explanation of why governments and other actors do what they do."
+    },
+    {
+      "question": "Many analysts assume policy choices reflect a social welfare maximization problem. Do you think that's a useful way to model education policy?",
+      "answer": "I don't. Treating policy choices as if they were chosen to maximize an aggregate social welfare function — what I call the 'normative as positive' view — is a false positive model. If you build recommendations on that assumption, they will be relevant to real policy only by coincidence, not by design."
+    },
+    {
+      "question": "Is that just a benign modeling mistake, or can it do harm?",
+      "answer": "It can be worse than useless. By pushing researchers and advisers to think in terms of nation‑states, technocrats and bureaucrats as the primary levers of reform, it steers attention away from the real loci of change: students, parents, communities and teachers. That misdirection can undermine efforts to improve education on the ground."
+    },
+    {
+      "question": "What about rigorous empirical methods like randomized trials? Aren't they the path to scalable policy?",
+      "answer": "Rigorous methods are valuable, but they're intrinsically no more policy‑relevant than other techniques. Their impact depends on being linked to a plausible positive model of policy and how innovations diffuse. Without that connection, even the best trials won't reliably influence policy at scale."
+    }
+  ]
+}

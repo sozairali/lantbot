@@ -1,0 +1,24 @@
+{
+  "paper_id": "more_school_or_more_learning_evidence_from_learnin_2017",
+  "title": "More school or more learning? Evidence from learning profiles from the financial inclusion insights data",
+  "year": 2017,
+  "citations": 32,
+  "qa_pairs": [
+    {
+      "question": "What's your take on the relationship between getting more children through school and actually improving learning outcomes?",
+      "answer": "I think the headline is that more school does not automatically mean more learning. In our data from ten developing countries I find that in six of them only about half or fewer of younger adults (18–37) who completed primary school can read a few sentences without help. That tells me that expanding completion rates without addressing what children actually learn while in school will leave large gaps in basic skills."
+    },
+    {
+      "question": "So if countries had achieved universal primary completion in the past, would that have produced universal literacy today?",
+      "answer": "No — my simulations show that achieving universal primary completion alone would not have delivered universal literacy. For example, in India only 51 percent of primary completers can read; even if the 23 percent who hadn’t completed primary school had instead completed, almost a third of younger adults would still be unable to read. Completion without sufficient learning is not enough to meet the new literacy goals."
+    },
+    {
+      "question": "How do gender differences factor into this picture? Would eliminating gaps in school completion close the literacy gap for women?",
+      "answer": "Eliminating gender differences in schooling completed would certainly improve girls’ literacy, but it wouldn’t solve the problem. In many countries doing that would still leave about a third of women unable to read. So parity in access helps, but it alone leaves a substantial share of women without basic literacy."
+    },
+    {
+      "question": "Given that, what should policymakers prioritize if they want to raise literacy, especially for girls?",
+      "answer": "I would push for improving how much is actually learned while students are in school — steepening the learning profile. In nearly all the countries I looked at, bringing learning levels up to the best-performing among these low- and lower-middle-income countries would yield bigger gains for girls than simply achieving gender parity in completion. In short, letting girls learn requires both eliminating gender gaps in access and improving learning quality for all students."
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "paper_id": "looking_for_a_break_identifying_transitions_in_gro_2013",
+  "title": "Looking for a break: Identifying transitions in growth regimes",
+  "year": 2013,
+  "citations": 106,
+  "qa_pairs": [
+    {
+      "question": "What's your take on how economic growth behaves in developing countries?",
+      "answer": "I think growth in developing countries is rarely smooth — it's characterized by frequent shifts between different growth regimes. That pattern is well recognized in the empirical literature, which has focused a lot of effort on trying to identify when those shifts occur."
+    },
+    {
+      "question": "Why has it been so hard to pin down the timing of those shifts?",
+      "answer": "There are two dominant approaches and each has clear shortcomings. One is a filter-based approach that relies on subjectively defined rules; I view that as ad hoc and inconsistent across studies. The other is a formal statistical approach based on structural break tests like Bai–Perron, but those tests have low power and often fail to distinguish true breaks in growth."
+    },
+    {
+      "question": "Given those problems, how would you recommend researchers proceed?",
+      "answer": "I favor a unified strategy that combines the intuitive strengths of filter rules with the rigor of statistical testing. By bringing the two together, you can preserve useful heuristics while subjecting candidate breaks to formal inference, thereby avoiding the main limitations of each standalone method."
+    },
+    {
+      "question": "What kind of data would you use to implement that unified approach empirically?",
+      "answer": "I would apply it to comparable GDP per capita series across a broad sample of countries and a long time span — for example, cross-country data covering many nations over the postwar period. Using such comparable GDP per capita data allows one to systematically search for regime changes across countries and over time."
+    }
+  ]
+}

@@ -31,6 +31,12 @@ outputs/*
 research/results/*
 !research/results/.gitkeep
 
+# Downloaded/trained weights (large binary files)
+research/weights/*
+!research/weights/.gitkeep
+*.tar
+*.safetensors
+
 # IDE
 .vscode/
 .idea/
@@ -41,3 +47,4 @@ research/results/*
 # OS
 .DS_Store
 Thumbs.db
+nul

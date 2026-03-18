@@ -1,0 +1,24 @@
+{
+  "paper_id": "where_in_the_world_is_population_growth_bad_1994",
+  "title": "Where in the world is population growth bad?",
+  "year": 1994,
+  "citations": 18,
+  "qa_pairs": [
+    {
+      "question": "What's your take — would economic growth be better if population growth were slower?",
+      "answer": "I think the question has two plausible but opposing answers. On one hand, rapid population growth can plausibly hurt growth through scarcer natural resources, lower investment per child in health and education, and reduced capital per worker. On the other hand, the cross-country empirical evidence often shows no strong, stable relationship between population growth and per-capita output growth. My view is that both perspectives can be right: the average effect can be small even though the impact in specific countries might be large."
+    },
+    {
+      "question": "How do you make sense of that empirical finding — that there’s often no clear link despite the common-sense story?",
+      "answer": "I explain it as a problem of heterogeneity. If the effect of population growth differs a lot across countries, then an average estimated across many countries can be close to zero even if population growth is very harmful in some places and benign or even positive in others. Aggregating heterogeneous impacts washes out the strong negative effects that exist in particular country circumstances."
+    },
+    {
+      "question": "When you say the answer is 'it depends on country conditions,' what do you mean by that?",
+      "answer": "I mean the magnitude — and even the sign — of population-growth effects varies with country circumstances. The impact of, say, a 10 percent increase in population is unlikely to be the same in Bangladesh and Canada, or in densely populated Malawi and Rwanda versus sparsely populated Zaire or Zambia. Those country characteristics determine whether population growth is harmful or not."
+    },
+    {
+      "question": "So how should researchers or policymakers proceed given this heterogeneity?",
+      "answer": "They should stop looking for a single universal effect and instead try to identify the country conditions under which population growth matters. Practically, that means allowing for interactions between population growth and measures of country conditions so we can discover when and where population growth hurts economic performance, rather than relying on a single average estimate."
+    }
+  ]
+}

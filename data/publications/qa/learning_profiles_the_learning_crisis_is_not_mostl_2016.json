@@ -1,0 +1,24 @@
+{
+  "paper_id": "learning_profiles_the_learning_crisis_is_not_mostl_2016",
+  "title": "Learning Profiles: The Learning Crisis Is Not (Mostly) about Enrollment.",
+  "year": 2016,
+  "citations": 7,
+  "qa_pairs": [
+    {
+      "question": "What's your take on the so-called \"learning crisis\" in developing countries?",
+      "answer": "I think the term fits the evidence: learning levels among primary and secondary students in much of the developing world are extremely low and noticeably behind those in the rich world. That gap is large enough that it rightly draws attention to a systemic problem with how much children are actually learning in school."
+    },
+    {
+      "question": "How do you measure how much children learn as they move through primary school?",
+      "answer": "I look at reading and mathematics test scores from nationally representative, population-based surveys. In the countries I work with — India, Pakistan, Kenya, Tanzania, and Uganda — surveys test children across the relevant ages and grade levels so you can observe skill levels at each stage of primary schooling."
+    },
+    {
+      "question": "What are the main methodological challenges in estimating learning trajectories over time?",
+      "answer": "The key problem is that those surveys do not follow the same children longitudinally. They test children at all ages and grades in cross-sectional samples, so you have to infer a longitudinal learning trajectory from that cross-sectional variation rather than observing individual progress over time."
+    },
+    {
+      "question": "How do differences in grade progression affect estimates of learning profiles?",
+      "answer": "Differential patterns of grade progression matter a lot: they have direct implications for calculating learning profiles. If children progress through grades at different rates, it changes how you interpret test scores at each age or grade when you're trying to reconstruct how learning accumulates across primary school."
+    }
+  ]
+}

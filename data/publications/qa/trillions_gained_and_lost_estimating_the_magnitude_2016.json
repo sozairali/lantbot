@@ -1,0 +1,24 @@
+{
+  "paper_id": "trillions_gained_and_lost_estimating_the_magnitude_2016",
+  "title": "Trillions gained and lost: Estimating the magnitude of growth episodes",
+  "year": 2016,
+  "citations": 47,
+  "qa_pairs": [
+    {
+      "question": "What's your take on the idea that economic growth is episodic rather than smooth?",
+      "answer": "I think treating growth as episodic is useful. Growth often comes in identifiable stretches—periods of acceleration and periods of deceleration—separated by structural breaks in the trend. Viewing growth this way lets us focus on whole episodes of change in output per capita rather than only on year-to-year fluctuations."
+    },
+    {
+      "question": "How do you quantify the size of a growth episode when you say 'episodic'?",
+      "answer": "I measure the magnitude of an episode as the change in output per capita that accrues between one structural break in trend growth and the next. That approach captures the income gain or loss associated with a discrete acceleration or deceleration in trend growth, instead of just looking at growth rates in isolation."
+    },
+    {
+      "question": "How big are these gains and losses when you apply that approach?",
+      "answer": "They are often staggering. The income gains and losses associated with accelerations and decelerations can be multiples of the income level at the start of the episode. For example, the top 20 growth accelerations have a net present value magnitude around $30 trillion — roughly twice U.S. GDP — while the top 20 decelerations account for about $35 trillion less in net present value of output."
+    },
+    {
+      "question": "Given those large numbers, what should researchers and policymakers focus on next?",
+      "answer": "The central question I emphasize is what explains such staggering gains and losses over relatively short periods. Understanding the drivers behind these discrete accelerations and decelerations should be the priority if we want to explain—and potentially replicate—large shifts in national income."
+    }
+  ]
+}

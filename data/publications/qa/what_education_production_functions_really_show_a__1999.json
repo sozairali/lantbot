@@ -1,0 +1,20 @@
+{
+  "paper_id": "what_education_production_functions_really_show_a__1999",
+  "title": "What education production functions really show: a positive theory of education expenditures",
+  "year": 1999,
+  "citations": 602,
+  "qa_pairs": [
+    {
+      "question": "What's your take on how schools actually decide which inputs to buy — textbooks, teacher pay, classroom materials, etc.?",
+      "answer": "I think spending ought to be chosen so that the marginal product per dollar is equal across inputs — that's the optimizing rule. But what we observe is very different: inputs that aren't directly valued by teachers often have marginal products per dollar ten to a hundred times higher than the inputs teachers value. That pattern implies that inputs providing direct benefits to educators, like higher teacher wages, are over-used relative to things that contribute directly to educational output, such as books or instructional materials."
+    },
+    {
+      "question": "Why would that misallocation persist? Isn't equalizing marginal products per dollar straightforward in principle?",
+      "answer": "In principle it's straightforward, but in practice the distribution of influence over expenditures matters. One plausible explanation is that teachers have much greater influence than parents or students in determining how money is spent. When the ratio of teacher to parent influence is very high, spending choices tilt toward inputs that benefit teachers, even if those inputs have much lower marginal returns to educational output."
+    },
+    {
+      "question": "So what are the policy implications — what happens if you change that balance of influence?",
+      "answer": "If you shift the relative strengths of parents versus teachers in the allocation process, you can change which inputs get purchased. Because the current allocation can leave very large marginal-product-per-dollar gaps, rebalancing influence can sometimes lead to enormous gains in how effectively spending translates into educational outputs — essentially big efficiency improvements in expenditure allocation."
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "paper_id": "estimating_wealth_effects_without_expenditure_data_2016",
+  "title": "Estimating Wealth Effects Without Expenditure Data or Tears: With an Application to Educational Enrollments in States of India",
+  "year": 2016,
+  "citations": 37,
+  "qa_pairs": [
+    {
+      "question": "What's your take on the relationship between household wealth and children's school enrollment in India?",
+      "answer": "I find a strong positive relationship: children from the wealthiest households are substantially more likely to be enrolled in school than those from the poorest households. For children aged 6 to 14, the difference in enrollment probability can exceed 30 percentage points on average, though that gap is not uniform across the country."
+    },
+    {
+      "question": "Many large surveys don't collect income or consumption. How do you estimate wealth effects when expenditure data are missing?",
+      "answer": "I rely on an index constructed from household asset ownership indicators. Using asset-based measures lets you estimate the relationship between household wealth and enrollment without needing income or consumption data, which is important because surveys modeled on the Demographic and Health Surveys typically omit those expenditure measures."
+    },
+    {
+      "question": "Is the wealth-enrollment gap consistent across Indian states, or do you see variation?",
+      "answer": "There is considerable variation across states. While the overall pattern shows that children in the wealthiest households are over 30 percentage points more likely to be in school than those in the poorest, that gap differs markedly from state to state."
+    }
+  ]
+}

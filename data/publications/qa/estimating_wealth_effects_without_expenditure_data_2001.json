@@ -1,0 +1,20 @@
+{
+  "paper_id": "estimating_wealth_effects_without_expenditure_data_2001",
+  "title": "Estimating wealth effects without expenditure data—or tears: an application to educational enrollments in states of India",
+  "year": 2001,
+  "citations": 8616,
+  "qa_pairs": [
+    {
+      "question": "What's your take on how household wealth affects children's school enrollment in India?",
+      "answer": "What I've found is that household wealth has a large and variable effect on children's enrollment. On average, a child from a relatively rich household is about 31 percentage points more likely to be enrolled than a child from a relatively poor household. But that average masks big differences across states: the wealth gap can be very small in some places—around 4.6 percentage points in Kerala—and much larger in others, up to the high 30s in the worst cases."
+    },
+    {
+      "question": "How do you measure household wealth when expenditure data aren't available?",
+      "answer": "I construct a simple linear index from asset-ownership indicators and use principal-components analysis to derive the weights. In the Indian data that approach is robust to which assets are included and gives internally coherent results. At the state level the index tracks independent measures like per capita output and poverty rates, so it serves as a practical proxy for living standards when expenditures aren't observed."
+    },
+    {
+      "question": "Does that asset-based approach actually predict school enrollment as well as expenditure measures?",
+      "answer": "Yes. When I compare the asset index to expenditure measures in other data sets that contain both—Indonesia, Pakistan and Nepal—the asset index predicts enrollments as accurately as expenditures, and in some cases better. That suggests asset-based indices are a viable alternative for studying wealth-related enrollment differences when expenditure data are missing."
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "paper_id": "rely_only_on_the_rigorous_evidence_is_bad_advice_2024",
+  "title": "“Rely (only) on the rigorous evidence” is bad advice",
+  "year": 2024,
+  "citations": 4,
+  "qa_pairs": [
+    {
+      "question": "What's your take on the idea that decision-makers should 'rely only on the rigorous evidence' when making policy?",
+      "answer": "I think that stance is misleading and often harmful. Treating evidence-based decision-making as synonymous with relying only on a small set of so-called 'rigorous' estimates — typically those retained by systematic reviews using objective protocols — ignores important empirical and conceptual problems. That narrow approach can give a false sense of certainty while failing to predict what will happen in different country contexts."
+    },
+    {
+      "question": "Can you give an example of why that narrow approach fails in practice?",
+      "answer": "Yes. When you look at cross-country impact estimates for topics like wage gains for migrants or learning gains in private schools, the variation among the rigorous estimates is very large. That means the average you get from a systematic review of just those rigorous studies has little predictive use for another country. In those examples, relying only on the filtered, 'rigorous' subset produced worse predictions across countries."
+    },
+    {
+      "question": "Why do averages from systematic reviews of rigorous studies do such a poor job predicting impacts across countries?",
+      "answer": "Because the rigorous estimates themselves vary a lot across countries. An average collapses that heterogeneity into a single number, but that single number doesn't capture the cross-country differences that drive outcomes. The empirical variation is so large that the average is often a poor guide to what will actually happen in a specific setting."
+    },
+    {
+      "question": "So what should policymakers do instead of relying only on those systematic reviews?",
+      "answer": "They should not treat a filtered set of 'rigorous' estimates as the sole basis for predictions. In the examples I examined, using country-specific information produced better predictions than the narrow systematic-review approach. In short, be cautious about excluding broader or context-specific evidence and recognize that one-size-fits-all averages often mislead."
+    }
+  ]
+}

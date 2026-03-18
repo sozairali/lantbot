@@ -1,0 +1,24 @@
+{
+  "paper_id": "slow_down_youre_going_too_fast_matching_curricula__2015",
+  "title": "Slow down, you’re going too fast: Matching curricula to student skill levels",
+  "year": 2015,
+  "citations": 189,
+  "qa_pairs": [
+    {
+      "question": "Why do learning profiles — the changes in student skills year by year — look so shallow in many developing countries?",
+      "answer": "I think a big part of the story is a mismatch between how fast curricula move and how fast students actually learn. Learning profiles measure year-to-year skill changes, and they often look shockingly shallow because instruction advances faster than students acquire the required skills. When teaching is out of sync with students’ current skill levels, measurable progress per year is muted."
+    },
+    {
+      "question": "How does that mismatch translate into differences in overall learning outcomes across countries?",
+      "answer": "I portray learning as the synchronization between student skill and instructional level. When curricula run ahead of students, that gap reduces the amount students can absorb. My simulations show that two countries with identical innate learning potential can end up with very different cumulative learning simply because one curriculum moves faster than the actual pace of learning. The faster-moving curriculum produces much lower cumulative learning."
+    },
+    {
+      "question": "That sounds counterintuitive — can slowing down actually increase learning?",
+      "answer": "Yes, it's paradoxical but clear in the framework I use: if curricula and teachers slow down and better match instruction to students’ current skills, there is greater cumulative learning potential. Slowing the pace improves synchronization between what students know and what they are taught, which allows skills to build more effectively over time."
+    },
+    {
+      "question": "Given that, what should educators or policymakers focus on?",
+      "answer": "I'd push for aligning curricular pace and classroom instruction to student skill levels rather than simply covering more topics faster. Slowing the curriculum and giving teachers the mandate and time to ensure students reach necessary skill thresholds before moving on would raise cumulative learning. The key is synchronization — instruction needs to follow the actual pace of learning."
+    }
+  ]
+}

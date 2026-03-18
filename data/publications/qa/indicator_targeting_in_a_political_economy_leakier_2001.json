@@ -1,0 +1,20 @@
+{
+  "paper_id": "indicator_targeting_in_a_political_economy_leakier_2001",
+  "title": "Indicator targeting in a political economy: Leakier can be better",
+  "year": 2001,
+  "citations": 68,
+  "qa_pairs": [
+    {
+      "question": "What's your take on using indicator targeting — using things like location, gender or occupation to identify poor households — in low-income countries where incomes aren't observable?",
+      "answer": "I think indicator targeting can be a necessary tool when incomes aren't observable. By using characteristics that correlate with income, policymakers can concentrate a fixed budget where it does the most to reduce poverty. In that narrow sense, indicator targeting is what you need to maximize poverty reduction from a limited pot of money."
+    },
+    {
+      "question": "How does political support affect the real-world effectiveness of such targeting?",
+      "answer": "Political support matters a lot because insurance motives among voters determine the size of the redistribution budget. If targeting changes who benefits, it changes who supports redistribution. So the budget available is endogenous — it depends on how exclusive or broad the targeting is. You can't treat maximising per-dollar poverty impact as independent from the political economy that sets the budget."
+    },
+    {
+      "question": "So is targeting always better for the poor, or are there situations where it backfires?",
+      "answer": "There is a trade-off. If middle-income groups receive targeted transfers very rarely, introducing tight targeting can actually reduce the welfare of the poor because it shrinks political support and thus the budget. Conversely, when the redistributive scheme is leakier — meaning middle-income groups receive transfers often enough — the opposite can obtain and targeting can help the poor. The welfare effect depends on how often non-poor households are included."
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "paper_id": "the_challenge_of_building_real_state_capability_2015",
+  "title": "The challenge of building (real) state capability",
+  "year": 2015,
+  "citations": 18,
+  "qa_pairs": [
+    {
+      "question": "What's your take on the widespread use of standard 'best practice' solutions to build state capability?",
+      "answer": "I think those packaged best-practice solutions are seductive and common — they’ve worked in other places, so people expect them to work again. Sometimes they do, but only when the intervention actually addresses the real, persistent problems in that context. Too often, however, the treatment is mismatched to what fests in the local system, and the result is only superficial reform rather than real capability."
+    },
+    {
+      "question": "You mentioned superficial reform — how do you describe that problem, and why does it persist?",
+      "answer": "I call it isomorphic mimicry: reforms that look like successful institutions elsewhere but don’t solve the underlying problems. It persists because development organizations frequently can’t see the mismatch and keep offering the same solutions repeatedly. The solutions look legitimate, so they get re-applied even when a different diagnosis and prescription are actually needed."
+    },
+    {
+      "question": "Are there cases where these standard interventions make things worse?",
+      "answer": "Yes. Besides wasting effort, they can impose capability traps on the policy context — a situation where repeating the same approach prevents discovery of the real problem and blocks genuine improvement. In some countries interventions even cause premature load bearing, where the prescribed institutions demand capacities the context does not yet have, creating fragility rather than capability."
+    },
+    {
+      "question": "Given those risks, how should development experts approach building state capability differently?",
+      "answer": "They need methods that recognize when contexts are not suited to off-the-shelf solutions and that help identify in advance where interventions will do harm or simply mimic form. For those harder contexts — what I think of as 1804 contexts — I favor an alternative approach called problem-driven iterative adaptation, which is designed to work where new diagnosis and locally tailored, adaptive change are required."
+    }
+  ]
+}

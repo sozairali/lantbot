@@ -1,0 +1,24 @@
+{
+  "paper_id": "weak_links_in_the_chain_ii_a_prescription_for_heal_2002",
+  "title": "Weak links in the chain II: a prescription for health policy in poor countries",
+  "year": 2002,
+  "citations": 124,
+  "qa_pairs": [
+    {
+      "question": "What's your take on why many primary health care programs in poor countries seem to have such limited impact?",
+      "answer": "I think a lot of the problem comes down to two practical weak links. First, public expenditure often doesn't translate into real, delivered services because it's hard to monitor and control the behavior of public employees. Second, expanding public programs can crowd out the private markets that actually provide much of the primary care in these settings. Those two frictions help explain why spending by itself frequently produces disappointingly small health gains."
+    },
+    {
+      "question": "If those are the weak links, how should public policy be designed differently?",
+      "answer": "I would start from basic public economics: only intervene where market failures justify it. That means prioritizing control of infectious diseases with large externalities through standard public health measures, and recognizing when insurance markets break down and require public action. At the same time policy should avoid displacing private primary-care markets and should concentrate on ensuring that public money actually produces services by addressing monitoring and control problems."
+    },
+    {
+      "question": "Can you explain a bit more about the two market failures you mentioned — externalities and insurance breakdowns?",
+      "answer": "Sure. Large externalities arise when one person's infection imposes costs on others, so individual decisions underprovide disease control; those cases call for public-health interventions. The other problem is widespread failure of insurance markets, where private insurance doesn't function well and households can't smooth health risk. Both failures create a legitimate space for public policy, but they are different problems and call for different responses."
+    },
+    {
+      "question": "How do you balance a role for government with the reality of existing private primary-care providers?",
+      "answer": "I believe government should intervene where externalities or insurance breakdowns require it, but avoid crowding out private providers who already supply most primary care. That means designing policies so public spending complements rather than displaces private markets, and fixing the monitoring and accountability failures that currently prevent public spending from producing real services."
+    }
+  ]
+}

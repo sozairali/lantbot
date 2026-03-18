@@ -1,0 +1,20 @@
+{
+  "paper_id": "does_learning_to_add_up_add_up_the_returns_to_scho_2006",
+  "title": "Does learning to add up add up? The returns to schooling in aggregate data",
+  "year": 2006,
+  "citations": 354,
+  "qa_pairs": [
+    {
+      "question": "What's your overall view on using cross-national, aggregate schooling data to estimate the returns to education?",
+      "answer": "I think we should be very cautious. There are severe theoretical, conceptual, and practical difficulties with using cross-country aggregate schooling data. Whenever individual-level data can do the job, I believe aggregate data should be avoided — the problems are just too large to rely on those aggregates for questions that individuals' data could answer."
+    },
+    {
+      "question": "Do differences in how schooling has evolved across countries help explain the big patterns in output growth?",
+      "answer": "From what I've seen, largely no. Differences in the evolution and dynamics of schooling do not account for the major facts about how output and growth evolve over time. So I wouldn't count on cross-country schooling differences to be the key explanation for aggregate growth dynamics."
+    },
+    {
+      "question": "What about externalities from schooling — do cross-national data support the idea that schooling has large spillover effects on output?",
+      "answer": "The existence and magnitude of output externalities from schooling is an important question that requires some spatial aggregation to study. But looking at cross-national data specifically, the evidence does not provide strong support for such externalities — again, largely no."
+    }
+  ]
+}

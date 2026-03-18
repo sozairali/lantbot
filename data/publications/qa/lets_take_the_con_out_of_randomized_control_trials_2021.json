@@ -1,0 +1,20 @@
+{
+  "paper_id": "lets_take_the_con_out_of_randomized_control_trials_2021",
+  "title": "Let’s take the con out of randomized control trials in development: the puzzles and paradoxes of external validity, empirically illustrated",
+  "year": 2021,
+  "citations": 10,
+  "qa_pairs": [
+    {
+      "question": "What's your take on the role of randomized controlled trials in shaping development policy?",
+      "answer": "I think the enthusiasm for RCTs rests on the assumption that rigorous evidence will lead to better policy choices. That promise only materializes if the causal estimates from a trial are externally valid — that is, applicable in the policy context where they will be used. Without external validity, the rigor of an estimate in one place doesn't guarantee it will predict outcomes elsewhere."
+    },
+    {
+      "question": "Why is external validity such a central concern for evidence-based policymaking?",
+      "answer": "External validity is central because the supposed benefit of relying on rigorous studies depends on whether those results generalize. If an internally valid estimate from one context can't be applied to another — because of differences in country, implementing organization, complementary policies, initial conditions, etc. — then using that rigorous evidence can actually worsen predictive accuracy compared with simply using local, even if biased, evidence."
+    },
+    {
+      "question": "What do you find when you look at real-world heterogeneity — does that affect how we should treat RCT evidence?",
+      "answer": "What I find is that the heterogeneity of real-world facts can make common assumptions about external validity both logically incoherent and empirically unhelpful. Empirically, applying a single or small set of rigorous estimates across diverse contexts can increase the root-mean-square error of prediction. Logically, broad claims that a set of rigorous estimates will generalize clash with the observed cross-context variation in outcomes."
+    }
+  ]
+}

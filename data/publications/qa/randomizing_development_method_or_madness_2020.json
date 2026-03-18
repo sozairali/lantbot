@@ -1,0 +1,24 @@
+{
+  "paper_id": "randomizing_development_method_or_madness_2020",
+  "title": "Randomizing Development: Method or Madness?",
+  "year": 2020,
+  "citations": 39,
+  "qa_pairs": [
+    {
+      "question": "What's your take on high-profile efforts like promoting chicken ownership to reduce poverty in Africa?",
+      "answer": "I think interventions that give assets like chickens are one plausible approach, but we should be skeptical about assuming they’re the best use of resources without comparative evidence. It’s entirely reasonable to ask whether alternatives — for example direct cash transfers — might achieve more per dollar. Ultimately, these are empirical questions that can and should be tested."
+    },
+    {
+      "question": "How would you go about testing whether chickens or cash transfers are a better investment?",
+      "answer": "I’d run a randomized evaluation across multiple contexts: enroll a few thousand people spread over several countries and randomize them into different treatment arms. Rather than a simple two-arm comparison, I’d include many variations — on the order of eight to a dozen — so we can compare asset grants, cash, hybrids, and implementation differences and see which combinations perform best."
+    },
+    {
+      "question": "Why the emphasis on multiple countries and many variations rather than a single-site trial?",
+      "answer": "Because we need to know not just whether something can work, but where and with whom it works. A multi-country, multi-arm design helps reveal heterogeneity in effects across places and populations. That way we don’t mistake a context-specific success for a universally applicable solution."
+    },
+    {
+      "question": "So do you personally favor cash transfers over giving chickens?",
+      "answer": "I lean toward the idea that cash transfers may be more cost-effective, but I don’t treat that as settled. The point is that it’s feasible to set up a study to compare them rigorously. Until we have systematic, cross-context evidence from such a design, we shouldn’t assume one approach is categorically superior."
+    }
+  ]
+}

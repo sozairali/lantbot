@@ -1,0 +1,24 @@
+{
+  "paper_id": "good_policy_or_good_luck_1993",
+  "title": "Good policy or good luck?",
+  "year": 1993,
+  "citations": 1521,
+  "qa_pairs": [
+    {
+      "question": "What's your take on the relative importance of country characteristics like education or political stability versus other forces in driving long-run growth?",
+      "answer": "I think the standard emphasis on stable country characteristics — education levels, institutions, political stability — is understandable, but it's incomplete. Those characteristics are indeed persistent over time, yet measured growth rates themselves are quite unstable across decades. That mismatch suggests that characteristics alone don't fully determine long-run growth outcomes; other forces, including shocks or global factors, must play a large role."
+    },
+    {
+      "question": "Why does the observed instability of growth rates matter for how we evaluate development policy?",
+      "answer": "It matters because if growth rates fluctuate a lot while country attributes remain stable, then improvements in those attributes may explain relative income levels but not necessarily persistent growth paths. In other words, policy that affects stable characteristics may shape where a country sits relative to others, but the ups and downs of growth over time appear driven by factors that vary more — so we need to account for those when evaluating policy impact."
+    },
+    {
+      "question": "You mentioned shocks — how important are they, and which shocks stand out?",
+      "answer": "Shocks appear to explain a large share of the variance in growth, and terms-of-trade shocks are particularly important among them. Those kinds of external, fluctuating influences can substantially alter growth rates from decade to decade, which helps explain why growth is so unstable even when fundamentals aren't."
+    },
+    {
+      "question": "So does this mean development success is mainly good policy or just good luck?",
+      "answer": "I see two consistent interpretations. One is that shocks are sufficiently important relative to stable country characteristics that luck — in the form of favorable shocks — plays a major role in long-run growth outcomes. The other is that long-run growth may be driven largely by worldwide technological change, while country characteristics mainly determine relative income levels. Both views temper a simple policy-only explanation for persistent growth differences."
+    }
+  ]
+}

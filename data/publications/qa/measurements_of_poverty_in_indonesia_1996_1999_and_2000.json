@@ -1,0 +1,24 @@
+{
+  "paper_id": "measurements_of_poverty_in_indonesia_1996_1999_and_2000",
+  "title": "Measurements of Poverty in Indonesia: 1996, 1999, and beyond",
+  "year": 2000,
+  "citations": 129,
+  "qa_pairs": [
+    {
+      "question": "What's your take on how the recent economic crisis affected welfare in Indonesia?",
+      "answer": "I think the crisis produced a clear deterioration in the welfare of the Indonesian population. When I focus on a consumption-expenditures measure of poverty, the decline is evident; measuring welfare through consumption allows us to track how households’ material living standards changed during and after the crisis. To do that reliably I used the full national household survey sample of 65,000 households to capture broad population impacts."
+    },
+    {
+      "question": "How do you make poverty lines comparable across Indonesia's very different regions?",
+      "answer": "My approach is to construct regionally consistent poverty lines by first choosing a reference population that yields weights for a Laspeyres price index. That index is then used to deflate prices across regions and over time. Because diets and expenditure patterns shift systematically with income, choosing the reference population matters — to resolve that circularity I use an iterative procedure to define the poverty lines so they remain consistent across regions."
+    },
+    {
+      "question": "Once you have those consistent poverty lines, what do you look at next?",
+      "answer": "With regionally consistent poverty lines in hand I examine common poverty profiles — for example by location and by sector — to understand how poverty is distributed across different groups and places. Those profiles help reveal which areas and sectors are most affected when welfare changes, even if I don't rely solely on a single national poverty line."
+    },
+    {
+      "question": "Are there limitations to relying only on consumption-based poverty measures, and how would you address them?",
+      "answer": "Yes. Consumption-based poverty measures are narrow, and that raises conceptual issues when comparing welfare between individuals. I think it’s important to consider extensions that pursue consistent comparisons of overall welfare — going beyond just consumption expenditures — so we can better capture individual welfare differences while maintaining comparability."
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "paper_id": "safety_nets_or_safety_ropes_dynamic_benefit_incide_2003",
+  "title": "Safety nets or safety ropes? Dynamic benefit incidence of two crisis programs in Indonesia",
+  "year": 2003,
+  "citations": 132,
+  "qa_pairs": [
+    {
+      "question": "How do you distinguish between static benefit incidence and the dynamic concept you use?",
+      "answer": "I distinguish them by focusing on changes over time. Static benefit incidence looks at who receives program benefits at a point in time. Dynamic benefit incidence, as I use it, is about how program benefits relate to changes in household expenditures — in other words, how programs respond when households experience shocks. To study that properly you need panel data so you can observe the same households before and after shocks and see whether program participation or benefit receipt moves with expenditure changes."
+    },
+    {
+      "question": "What have you found about how program design affects this dynamic incidence during a crisis?",
+      "answer": "Program design mattered a lot. Programs that relied on administrative targeting, like subsidised rice sales at set criteria, were much less responsive to household expenditure shocks than a set of public employment schemes that relied on self-selection. In short, employment-creation schemes tracked expenditure declines more closely, while subsidised rice did not adjust as strongly to changes in household welfare."
+    },
+    {
+      "question": "Can you give an example of how much more responsive the employment schemes were?",
+      "answer": "Yes — for example, a household that was in the middle quintile before the crisis and then suffered one of the worst expenditure shocks was about four times more likely to participate in the employment-creation program than a similar household that experienced a positive shock. That contrast highlights the greater responsiveness of the employment schemes to adverse changes in household expenditures."
+    },
+    {
+      "question": "What does this imply for designing social programs intended to protect households during shocks?",
+      "answer": "It implies that the targeting mechanism matters for crisis responsiveness. Self-selection through public employment schemes can deliver benefits more closely tied to who actually experiences expenditure declines, whereas programs based on fixed administrative criteria may miss those whose needs change quickly. So if the goal is to offset shocks to household expenditure, the design needs to allow benefits to move with those shocks."
+    }
+  ]
+}

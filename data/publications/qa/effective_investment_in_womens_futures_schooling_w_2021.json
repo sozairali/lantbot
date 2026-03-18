@@ -1,0 +1,24 @@
+{
+  "paper_id": "effective_investment_in_womens_futures_schooling_w_2021",
+  "title": "Effective investment in women's futures: Schooling with learning",
+  "year": 2021,
+  "citations": 28,
+  "qa_pairs": [
+    {
+      "question": "What's your take on the difference between years of schooling and actual education?",
+      "answer": "I think it's crucial to distinguish the two. A year of schooling doesn't automatically translate into useful skills or knowledge — countries vary widely in how much learning a year produces. Treating schooling and education as the same thing hides important differences in what students actually learn."
+    },
+    {
+      "question": "How does women's education — defined as schooling plus actual literacy — affect development outcomes?",
+      "answer": "When you define education to include both schooling and the acquisition of literacy, its association with key outcomes — fertility, child mortality, empowerment, and financial practices — is much larger than the standard estimates based on years of schooling alone. Using cross-nationally comparable data covering more than fifty countries, I find the links to those life outcomes are substantially stronger once learning is taken into account."
+    },
+    {
+      "question": "Why does correcting for measurement error matter, and how big is the difference it makes?",
+      "answer": "Measurement error attenuates the estimated gains from schooling. When you correct for that attenuation using methods that address measurement error, the estimated gain from education rises dramatically — in my estimates it's more than three times larger than the usual OLS estimates that rely on years of schooling alone."
+    },
+    {
+      "question": "What should policymakers focus on given these findings?",
+      "answer": "I'd push policymakers to focus not just on increasing years of schooling but on the quality of learning — especially literacy acquisition. If schooling produces real skills, the benefits for fertility, child survival, empowerment, and financial behavior are far larger than commonly estimated, so investments that raise actual learning are likely to be much more effective."
+    }
+  ]
+}

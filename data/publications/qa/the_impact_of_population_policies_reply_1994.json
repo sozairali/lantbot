@@ -1,0 +1,24 @@
+{
+  "paper_id": "the_impact_of_population_policies_reply_1994",
+  "title": "The impact of population policies: Reply",
+  "year": 1994,
+  "citations": 72,
+  "qa_pairs": [
+    {
+      "question": "What's your take on what explains the wide differences in fertility rates across countries?",
+      "answer": "What I've found is simple and striking: nearly all cross-country differences in actual fertility are explained by differences in women's desired fertility. Reported desired family size, with a constant added, is an excellent predictor of actual fertility across countries."
+    },
+    {
+      "question": "Some people worry that reported fertility desires are unreliable — that women rationalize past births or that contraceptive costs shape what they say. How do you respond?",
+      "answer": "I push back on those worries by using both retrospective and prospective measures of fertility desires together with instrumental-variables estimation. Doing that shows the two most potent objections — ex-post rationalization of prior births and the influence of contraceptive costs on reported desires — do not determine the empirical relationship."
+    },
+    {
+      "question": "So what methodological approach would you recommend to researchers studying fertility determinants?",
+      "answer": "I recommend combining retrospective questions (was a previous birth wanted?) with prospective questions (is another birth wanted?) and applying instrumental-variables techniques. That combination addresses key biases and yields a robust link between desired fertility and actual fertility."
+    },
+    {
+      "question": "Given that finding, where should future research focus?",
+      "answer": "Research should focus on measuring and understanding women's desired fertility across contexts, since desired fertility largely accounts for observed fertility differences. Methodologically, studies should use both retrospective and prospective desire measures and appropriate instruments to ensure the relationship is identified."
+    }
+  ]
+}

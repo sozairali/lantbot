@@ -1,0 +1,20 @@
+{
+  "paper_id": "searching_for_the_devil_in_the_details_learning_ab_2016",
+  "title": "Searching for the Devil in the details: Learning about development program design",
+  "year": 2016,
+  "citations": 19,
+  "qa_pairs": [
+    {
+      "question": "What's your take on using randomized controlled trials as the primary method for learning what works in development program design?",
+      "answer": "I think RCTs have value, but they can be a blunt instrument when program outcomes are sensitive to design and the set of possible design choices is large. From my perspective, even modestly complex design spaces and modest ‘‘ruggedness’’ in outcomes mean an RCT-focused strategy can miss better configurations. In those settings an iterative, exploratory approach that ‘‘crawls’’ the design space often uncovers better solutions than immediately committing to a single RCT."
+    },
+    {
+      "question": "Given that, how would you recommend practitioners go about designing social programs?",
+      "answer": "I recommend adopting learning strategies that explicitly explore design variation before scaling. Start with small, systematic iterations that vary components and learn which combinations matter, rather than jumping straight to a single RCT or relying only on systematic reviews. My experience designing a signaling program for new labor-market entrants convinced me that practical, iterative exploration of design elements yields more robust guidance for final program choices."
+    },
+    {
+      "question": "Why do you think many RCTs and syntheses of RCTs struggle to give clear guidance for policy?",
+      "answer": "I suspect it’s because many social programs have a high-dimensional design space and outcomes that are quite sensitive to those design choices. When the true response surface is ‘‘rugged,’’ average effects from a particular trial or from meta-analyses can mask important heterogeneity in what works. That makes it risky to apply results directly from systematic reviews or to move prematurely to an RCT without prior, systematic exploration of the design space."
+    }
+  ]
+}
