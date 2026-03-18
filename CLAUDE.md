@@ -338,6 +338,119 @@ It is completely separate from the web app. Research scripts use `load_model(ali
 to access models by registry alias. Research dependencies are NOT part of the `lantbot` package —
 install them separately with `pip install -r research/requirements.txt`.
 
-## Next Steps: Publications Pipeline
+## Two-LoRA Composition Approach
 
-The next phase will supplement the training data with content from Lant Pritchett's ~280 academic publications. See `docs/PUBLICATIONS_PIPELINE_PLAN.md` for the complete technical specification.
+The model uses two independently-trained LoRA adapters (both from base Llama 3.1-8B-Instruct) that are merged locally with linear interpolation. **They are trained separately and do not build on each other.**
+
+### LoRA Adapters
+
+| Adapter | Training Data | Purpose | Status |
+|---------|--------------|---------|--------|
+| **style-v1** | YouTube transcripts | Captures Lant's tone, speaking style | Complete ✓ |
+| **knowledge-v1** | Publications Q&A | Captures Lant's academic ideas | Complete ✓ |
+
+### Training Pipeline
+
+1. **Train on Tinker** - Each LoRA trained independently from base Llama on Tinker
+2. **Download weights** - Use `tinker checkpoint download` or SDK to get PEFT-format adapters
+3. **Merge locally** - Linear interpolation with different ratios
+
+### Merge Ratios to Test
+
+```
+style:knowledge ratios: 100/0, 90/10, 80/20, 70/30, 60/40, 50/50, ...
+```
+
+### Frobenius Norm Scaling
+
+The two LoRAs may have different ranks and learned weight magnitudes. Before merging,
+we normalize using Frobenius norms to ensure proportional contribution:
+
+```python
+import torch
+from safetensors.torch import load_file, save_file
+
+# Load LoRA weights
+style_weights = load_file("research/weights/style-v1/adapter_model.safetensors")
+knowledge_weights = load_file("research/weights/knowledge-v1/adapter_model.safetensors")
+
+# Compute Frobenius norms (across all weight matrices)
+style_norm = torch.cat([w.flatten().float() for w in style_weights.values()]).norm()
+knowledge_norm = torch.cat([w.flatten().float() for w in knowledge_weights.values()]).norm()
+
+# Scale knowledge to match style's magnitude
+scale_factor = style_norm / knowledge_norm
+
+# Linear interpolation with ratio (e.g., 80% style, 20% knowledge)
+alpha = 0.8
+beta = 0.2
+
+merged = {}
+for key in style_weights:
+    merged[key] = alpha * style_weights[key] + beta * (scale_factor * knowledge_weights[key])
+
+save_file(merged, "research/weights/merged/80-20/adapter_model.safetensors")
+```
+
+This handles:
+- Different LoRA ranks (style r=4, knowledge r=8, etc.)
+- Different alpha values (Tinker defaults to alpha=32)
+- Different training dynamics affecting weight magnitudes
+
+### Local Weights Structure
+
+```
+research/weights/
+├── style-v1/                    # Downloaded from Tinker
+│   ├── adapter_config.json      # LoRA config (rank=4, alpha=32)
+│   └── adapter_model.safetensors
+├── knowledge-v1/                # Downloaded from Tinker (TBD)
+│   ├── adapter_config.json
+│   └── adapter_model.safetensors
+└── merged/                      # Locally merged adapters
+    ├── 90-10/
+    ├── 80-20/
+    └── ...
+```
+
+### Downloading Weights from Tinker
+
+```python
+import tinker
+import urllib.request
+
+sc = tinker.ServiceClient()
+rc = sc.create_rest_client()
+
+# Get download URL (sampler checkpoints only)
+future = rc.get_checkpoint_archive_url_from_tinker_path(
+    "tinker://<run-id>/sampler_weights/<name>"
+)
+response = future.result()
+
+# Download the tar archive
+urllib.request.urlretrieve(response.url, "weights.tar")
+
+# Extract to get adapter_config.json + adapter_model.safetensors
+```
+
+**Note:** Only sampler checkpoints can be downloaded. Create a sampler from training weights first.
+
+## Publications Q&A Pipeline (Complete)
+
+Generated Q&A training data from Lant's top 200 Google Scholar papers:
+
+| Stage | Output | Count |
+|-------|--------|-------|
+| Fetch metadata | `data/publications/metadata.json` | 200 papers |
+| Papers with abstracts | - | 179 papers |
+| Generate Q&A | `data/publications/qa/*.json` | 179 files |
+| Format for training | `data/publications/training_data.jsonl` | 705 examples |
+
+### Running the Publications Pipeline
+
+```bash
+python scripts/fetch_papers.py      # Scrape Google Scholar
+python scripts/generate_qa.py       # Generate Q&A from abstracts
+python scripts/format_qa.py         # Format to JSONL
+```

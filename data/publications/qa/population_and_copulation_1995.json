@@ -1,0 +1,24 @@
+{
+  "paper_id": "population_and_copulation_1995",
+  "title": "Population and copulation",
+  "year": 1995,
+  "citations": 4,
+  "qa_pairs": [
+    {
+      "question": "When you look at the question of what family planning or contraception does to fertility, what's your main point about how we should interpret the data?",
+      "answer": "I think the first thing is to focus on what we expect the data to say rather than immediately diving into country or household numbers. Expectations matter because they shape how we read empirical patterns. In particular, different prior beliefs about human sexual behavior lead to very different predictions about how contraception will show up in demographic data. Making those prior beliefs explicit is the crucial step before interpreting results."
+    },
+    {
+      "question": "You keep saying beliefs about sexual behavior are central. Can you be more specific about how those beliefs change expectations?",
+      "answer": "My point is conceptual: if you view sex primarily as an intrinsically valued activity, you will anticipate different behavioral responses to contraception than if you view it mainly as a means to reproduction. Those divergent views imply different signposts in the data — different patterns in sexual activity, timing of births, and contraceptive uptake — so the theoretical prior about the value of sex strongly conditions what you expect to observe."
+    },
+    {
+      "question": "Why do you find the treatment of the act of conception in the literature surprising?",
+      "answer": "I find it striking that such a fundamental and intriguing part of the demographic process attracts so little attention. I even imagined a super‑intelligent extraterrestrial who read the demographic literature and then watched humans conceive — I think they would be shocked at how little the literature remarks on the act itself. A quick search turned up something like 68,000 references to contraceptives and only about 500 to … which makes the imbalance hard to miss."
+    },
+    {
+      "question": "Given that imbalance, what should researchers change in how they study population and family planning?",
+      "answer": "Researchers should explicitly incorporate assumptions about the value of sex and attend more directly to sexual behavior when forming expectations about contraception's impact. That means moving beyond counting contraceptives as inputs and thinking carefully about how sexual preferences and the act of copulation interact with contraceptive availability to produce the demographic patterns we observe."
+    }
+  ]
+}

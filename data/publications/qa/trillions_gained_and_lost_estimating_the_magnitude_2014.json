@@ -1,0 +1,24 @@
+{
+  "paper_id": "trillions_gained_and_lost_estimating_the_magnitude_2014",
+  "title": "Trillions gained and lost: Estimating the magnitude of growth episodes",
+  "year": 2014,
+  "citations": 7,
+  "qa_pairs": [
+    {
+      "question": "How do you think about measuring the size of a growth episode — what counts as the 'magnitude' of an acceleration or deceleration?",
+      "answer": "I measure the magnitude as the change in output per capita that results from a single structural break in the trend growth of output — from that break until the next one. Concretely, it combines the gap between the actual post-break growth rate and a counter-factual “no-break” growth rate with the duration of the episode, to estimate how much higher or lower output per person is at the episode’s end relative to what it would have been without the break."
+    },
+    {
+      "question": "Why do you use different counter-factual growth rates rather than a single benchmark?",
+      "answer": "I use three counter-factuals because they embody different assumptions about regression to the mean. One assumes no change — zero regression to the mean. A second assumes full regression to the global or world episode average. The third uses an unconditional predicted growth rate estimated from past growth and the episode’s initial level. Together they give a range of plausible counter-factuals for how output would have evolved absent the break."
+    },
+    {
+      "question": "Can these episodes be translated into dollar terms? How large are they in practice?",
+      "answer": "Yes — you can compute the net present value at the start of an episode of the difference between actual output per capita and the counter-factual path. By that metric the top 20 growth accelerations amount to about $30 trillion in NPV — roughly twice U.S. GDP. On the loss side, the top 20 decelerations account for about $35 trillion less in NPV. As a striking single example, the collapse in output in Iran between 1976 and 1988 corresponds to an NPV loss of about $143,000 per person."
+    },
+    {
+      "question": "What do those magnitudes imply for how we should think about growth events and policy priorities?",
+      "answer": "Those magnitudes imply that growth accelerations and decelerations create or destroy value on a scale comparable to entire large economies. So I think it’s essential to focus on what determines these growth events — their causes and persistence — because the appearance or disappearance of output on this scale is central to welfare and policy priorities."
+    }
+  ]
+}

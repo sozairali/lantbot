@@ -1,0 +1,20 @@
+{
+  "paper_id": "the_tyranny_of_concepts_cudie_cumulated_depreciate_2000",
+  "title": "The tyranny of concepts: CUDIE (cumulated, depreciated, investment effort) is not capital",
+  "year": 2000,
+  "citations": 820,
+  "qa_pairs": [
+    {
+      "question": "What's your take on using cumulated, depreciated investment effort (CUDIE) as a measure of public capital in growth studies?",
+      "answer": "I think relying on CUDIE as a proxy for public capital is misleading. The key point is that the cost of public investment is not the same as the increment to the value of public capital. Unlike private investors, there is no plausible behavioral story in which every dollar the public sector spends as \"investment\" neatly turns into economically valuable capital. Treating spending flows as if they were capital stocks ignores that important distinction."
+    },
+    {
+      "question": "Why does that distinction between investment cost and capital value matter more in developing countries?",
+      "answer": "It matters a great deal because government investment often represents a very large share of total investment in many developing countries — sometimes half or more. Given that, any gap between what governments spend and the actual value of useful capital those expenditures create can be first-order empirically important. In fact, calculations indicate that in many countries government investment spending has created little useful capital, so the mismeasurement can seriously distort our understanding of development processes."
+    },
+    {
+      "question": "What are the broader consequences for empirical work and policy when public investment spending is treated as if it were capital?",
+      "answer": "The broader consequence is that existing empirical estimates of the impact of public capital are compromised. If researchers treat investment costs as if they were capital stocks, their estimates of public capital's effects on growth, productivity or welfare become unreliable. That has wide implications for how we interpret past results, for policy advice that rests on those estimates, and for how we should rework empirical approaches to measure public capital more carefully."
+    }
+  ]
+}

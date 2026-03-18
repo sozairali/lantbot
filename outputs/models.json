@@ -1,7 +1,7 @@
 {
   "models": {
     "style-v1": {
-      "path": "tinker://your-run-id:train:0/sampler_weights/lantbot_sampler",
+      "path": "tinker://51f22002-01da-58ea-a6cf-3c557828118d:train:0/sampler_weights/lantbot_sampler",
       "alias": "style-v1",
       "base_model": "meta-llama/Llama-3.1-8B-Instruct",
       "adapters": [
@@ -15,7 +15,8 @@
       ],
       "composition": null,
       "registered_at": "2026-02-10T09:17:53",
-      "notes": "Sampler for inference. Stage 1: tone from YouTube transcripts."
+      "notes": "Sampler for inference. Stage 1: tone from YouTube transcripts.",
+      "local_weights": "research/weights/style-v1/"
     },
     "style-v1-weights": {
       "path": "tinker://52163ac0-d777-539a-a507-4a2caf537672:train:0/weights/epoch_03",
@@ -32,6 +33,21 @@
       "composition": null,
       "registered_at": "2026-02-10T09:17:53",
       "notes": "Raw weights checkpoint (epoch 3). Use style-v1 sampler for inference."
+    },
+    "knowledge-v1": {
+      "path": "tinker://02c40f7e-20ed-57f7-bec5-91d877274191:train:0/sampler_weights/knowledge_v1_sampler",
+      "alias": "knowledge-v1",
+      "base_model": "meta-llama/Llama-3.1-8B-Instruct",
+      "adapters": [
+        {
+          "name": "knowledge-v1",
+          "rank": 4,
+          "checkpoint": "tinker://6a9a3f21-84a5-5b91-baf1-99ba01df9871:train:0/weights/epoch_02"
+        }
+      ],
+      "composition": null,
+      "registered_at": "2026-02-17T10:34:44",
+      "notes": "Stage 2: academic knowledge from publications Q&A. Retrained with natural interview-style prompts."
     }
   },
   "default": "style-v1"

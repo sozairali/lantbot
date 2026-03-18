@@ -1,0 +1,20 @@
+{
+  "paper_id": "escaping_capability_traps_through_problem_driven_i_2013",
+  "title": "Escaping capability traps through problem driven iterative adaptation (PDIA)",
+  "year": 2013,
+  "citations": 943,
+  "qa_pairs": [
+    {
+      "question": "Why do so many development initiatives fail to actually improve performance?",
+      "answer": "I think a big problem is what I call isomorphic mimicry: governments and programs change how they look without changing what they do. They adopt the trappings of reform—policies, structures, labels—but not the underlying capabilities or practices that produce results. The result is impressive appearances but little real performance improvement."
+    },
+    {
+      "question": "If the usual ‘best practice’ transplanting doesn't work, how should development efforts be organized instead?",
+      "answer": "My view is that efforts should be problem-driven and iterative. That means starting with locally nominated, prioritized performance problems rather than imposing imported solutions; encouraging positive deviance and small-scale experimentation instead of requiring rigid implementation of a design; building feedback loops that support rapid learning instead of relying solely on ex post evaluation; and engaging many local agents to develop interventions rather than depending mainly on external experts."
+    },
+    {
+      "question": "Some people worry that encouraging experimentation and local deviation will be chaotic or risky. How do you respond to that?",
+      "answer": "I think that experimentation and positive deviance are essential precisely because rigid replication often produces only superficial conformity. By focusing experiments on locally nominated problems and setting up feedback loops, you can test what actually works in context and learn quickly. That iterative learning produces more viable, relevant interventions than simply copying a supposed best practice."
+    }
+  ]
+}

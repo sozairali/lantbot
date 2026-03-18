@@ -1,0 +1,20 @@
+{
+  "paper_id": "is_more_for_the_poor_less_for_the_poor_the_politic_2002",
+  "title": "Is more for the poor less for the poor? The politics of means-tested targeting",
+  "year": 2002,
+  "citations": 315,
+  "qa_pairs": [
+    {
+      "question": "What's your take on means-tested targeting versus universal transfers when the redistribution budget is fixed?",
+      "answer": "I think the standard economic prescription is straightforward: with a fixed redistribution budget, transfers should be targeted to those most in need. In that setting, allocating the budget fully to a means-tested transfer is optimal."
+    },
+    {
+      "question": "How do political dynamics change that straightforward prescription?",
+      "answer": "Political dynamics can overturn that prescription. When the size of the redistribution budget is set through majority voting and the policymaker chooses how much to spend on targeted versus universal transfers, targeting can undermine political support. In that voting equilibrium the optimal degree of targeting collapses to zero — universal transfers are politically superior."
+    },
+    {
+      "question": "What happens if a policymaker designs transfers while naively ignoring these political incentives?",
+      "answer": "If a policymaker ignores political considerations, the equilibrium that results can be especially poor. Ignoring how targeting affects majority support can lead to outcomes that are markedly worse than those obtained when political incentives are taken into account."
+    }
+  ]
+}

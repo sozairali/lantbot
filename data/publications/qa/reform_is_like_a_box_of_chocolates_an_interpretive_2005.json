@@ -1,0 +1,24 @@
+{
+  "paper_id": "reform_is_like_a_box_of_chocolates_an_interpretive_2005",
+  "title": "Reform is like a box of chocolates: an interpretive essay on understanding the pleasant and unpleasant surprises of policy reform",
+  "year": 2005,
+  "citations": 12,
+  "qa_pairs": [
+    {
+      "question": "What's your take on whether the market-oriented reforms of the 1980s and 1990s delivered the growth that was expected?",
+      "answer": "I think the record is mixed and often misunderstood. There is a widespread feeling that the growth payoff from trade liberalization, budgetary stabilization and privatization was disappointing in many places — Latin America is commonly cited. At the same time, several reforming socialist countries, notably China, India and Vietnam, experienced impressively strong growth responses. The fact that both disappointment and surprise exist suggests we need a more nuanced view than a single, uniform verdict."
+    },
+    {
+      "question": "Why do you think some countries saw strong growth while others didn’t?",
+      "answer": "My view is that the divergence between expectations and outcomes — the disappointments and the surprises — needs interpretation rather than a simple tally of reforms done or not done. The same label 'reform' has meant very different things and produced very different results across countries. Understanding why outcomes differed requires a framework that can explain that divergence, not just a checklist of policies."
+    },
+    {
+      "question": "You’ve been critical of common empirical approaches. What’s wrong with the standard growth regressions people use to link policy and growth?",
+      "answer": "I think there are important limitations. Most notably, empirical work often confuses policy outcomes with policy actions, and policy actions with policy itself. A policy is not a policy action but is a mapping from … — and that distinction matters for causal inference. Growth regressions that ignore these distinctions risk misattributing effects or missing why reforms produced different growth responses in different settings."
+    },
+    {
+      "question": "Given those problems, how should research and evaluation of reforms change?",
+      "answer": "I’d push for approaches that explicitly recognize the heterogeneity of reform experiences and that separate outcomes from actions and from the underlying policy mapping. In short, we need frameworks and empirical strategies designed to interpret both pleasant and unpleasant surprises, rather than treating policy reform as a single uniform input in growth regressions."
+    }
+  ]
+}

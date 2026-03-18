@@ -1,0 +1,24 @@
+{
+  "paper_id": "divergence_big_time_1997",
+  "title": "Divergence, big time",
+  "year": 1997,
+  "citations": 2272,
+  "qa_pairs": [
+    {
+      "question": "What's your take on the broad pattern of economic development over the last century or so?",
+      "answer": "I think the basic fact of modern economic history is massive absolute divergence in per capita income across countries. The gap isn't marginal — poorer countries have not simply lagged a bit; the differences in levels of income have grown substantially."
+    },
+    {
+      "question": "You say we don't need detailed historical records to see that divergence. How can you be confident without them?",
+      "answer": "You can be confident by combining a plausible lower bound on per capita income with current estimates of income in poorer countries. That combination gives an upper bound on how much long-run income growth is possible, so you don't need detailed historical series to demonstrate the overall scale of divergence."
+    },
+    {
+      "question": "Can you give concrete numbers that show how big this divergence has been?",
+      "answer": "Yes. From 1870 to 1990 the ratio of richest to poorest countries' per capita income rose from roughly 9 to 1 to about 45 to 1. Over that period the standard deviation of the natural log of per capita income roughly doubled, and the average income gap between the richest and all other countries grew nearly tenfold, from about $1,286 to about $12,000."
+    },
+    {
+      "question": "What should we conclude from those magnitudes?",
+      "answer": "Those magnitudes show that divergence is not a minor fluctuation but a large, sustained feature: the richest countries pulled markedly farther ahead in absolute terms, and income dispersion across countries increased sharply."
+    }
+  ]
+}

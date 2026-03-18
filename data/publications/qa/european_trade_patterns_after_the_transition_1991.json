@@ -1,0 +1,20 @@
+{
+  "paper_id": "european_trade_patterns_after_the_transition_1991",
+  "title": "European trade patterns after the transition",
+  "year": 1991,
+  "citations": 221,
+  "qa_pairs": [
+    {
+      "question": "What's your take on how trade patterns shifted after the transition — where did trade flow geographically?",
+      "answer": "I focus specifically on the geographic direction of trade. To address that, I apply a fairly conventional gravity-model approach to ask what the likely geographic pattern of trade for the countries in question would be. My interest is in mapping those directional relationships rather than in other dimensions of trade."
+    },
+    {
+      "question": "Why use a gravity model to study the geographic direction of trade?",
+      "answer": "I use a gravity model because it's a standard and appropriate tool for studying geographical trade relationships. It allows me to focus on how distance and bilateral characteristics shape the direction of flows, which is exactly the question I'm trying to answer about trade geography."
+    },
+    {
+      "question": "Does concentrating only on geographic direction limit what you can say about trade overall?",
+      "answer": "Yes — deliberately so. By concentrating solely on geographic direction I narrow the scope to where trade goes, rather than on volumes, composition, or other factors. That focus lets the gravity-model analysis speak directly to patterns of directionality without bringing in broader trade dimensions."
+    }
+  ]
+}

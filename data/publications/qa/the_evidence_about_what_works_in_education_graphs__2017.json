@@ -1,0 +1,20 @@
+{
+  "paper_id": "the_evidence_about_what_works_in_education_graphs__2017",
+  "title": "The \"Evidence\" About \"What Works\" in Education: Graphs to Illustrate External Validity and Construct Validity",
+  "year": 2017,
+  "citations": 10,
+  "qa_pairs": [
+    {
+      "question": "What's your take on the current surge of empirical work estimating impacts on learning?",
+      "answer": "I think much of the recent empirical work, even when it uses solid causal methods, is far too weakly theorised and specified to be directly useful for designing effective action to accelerate learning. In short, more of the same — more isolated impact estimates without deeper specification — is unlikely to add up to a coherent agenda for improving learning."
+    },
+    {
+      "question": "Why do you say that isolated impact estimates aren't sufficient? What's the core problem?",
+      "answer": "The core problem is that these studies face massive challenges of external and construct validity. They often fail to characterise the broader system or context precisely, and they don't specify programmes in enough detail, so it's unclear how results would translate to other settings or to scaled-up policy choices."
+    },
+    {
+      "question": "If you could change how education research is done, what would you push for instead?",
+      "answer": "I would push for research embedded in a prior diagnostic of the overall system so we can define context more precisely, evaluations of reforms that are being implemented at scale rather than isolated field experiments, much greater specificity about programme and policy design details, and an explicit acknowledgement that policy-relevant learning is part of the system — an ongoing process, not a one-off exercise."
+    }
+  ]
+}

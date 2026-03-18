@@ -1,14 +1,24 @@
 """
 Chat with the fine-tuned LantBot model.
+
+Usage:
+    python scripts/chat.py                    # Interactive chat (default/style model)
+    python scripts/chat.py --knowledge        # Use knowledge-v1 model
+    python scripts/chat.py "question"         # Single question mode
+    python scripts/chat.py --knowledge "q"    # Single question with knowledge model
 """
 
+import argparse
 import sys
 from typing import Optional
 
 from dotenv import load_dotenv
 
-from lantbot.config import SYSTEM_PROMPT, SAMPLING_CONFIG
+from lantbot.config import SYSTEM_PROMPT, KNOWLEDGE_SYSTEM_PROMPT, SAMPLING_CONFIG
 from lantbot.utils.youtube import get_project_root
+
+# Model paths
+KNOWLEDGE_MODEL_PATH = "tinker://02c40f7e-20ed-57f7-bec5-91d877274191:train:0/sampler_weights/knowledge_v1_sampler"
 
 # Check if tinker is available
 TINKER_AVAILABLE = False
@@ -26,11 +36,12 @@ except ImportError:
     pass
 
 
-def chat(name_or_path: Optional[str] = None):
+def chat(name_or_path: Optional[str] = None, knowledge_mode: bool = False):
     """Interactive chat loop.
 
     Args:
         name_or_path: Model alias or tinker:// URI. If None, uses default.
+        knowledge_mode: If True, use knowledge model and prompt.
     """
     if not TINKER_AVAILABLE:
         print(
@@ -38,8 +49,18 @@ def chat(name_or_path: Optional[str] = None):
         )
         return
 
+    # Select model and prompt based on mode
+    if knowledge_mode:
+        model_path = name_or_path or KNOWLEDGE_MODEL_PATH
+        system_prompt = KNOWLEDGE_SYSTEM_PROMPT
+        mode_name = "Knowledge"
+    else:
+        model_path = name_or_path
+        system_prompt = SYSTEM_PROMPT
+        mode_name = "Style"
+
     print("=" * 60)
-    print("LantBot - Chat with Lant Pritchett")
+    print(f"LantBot - Chat with Lant Pritchett ({mode_name} mode)")
     print("=" * 60)
     print("Type 'quit' or 'exit' to end the conversation.")
     print("Type 'clear' to start a new conversation.")
@@ -48,11 +69,11 @@ def chat(name_or_path: Optional[str] = None):
     from lantbot.inference.model_loader import load_model
 
     print("Loading model...")
-    sampling_client, tokenizer = load_model(name_or_path, backend="tinker")
+    sampling_client, tokenizer = load_model(model_path, backend="tinker")
     print("Model loaded!\n")
 
     # Conversation history
-    messages = [{"role": "system", "content": SYSTEM_PROMPT}]
+    messages = [{"role": "system", "content": system_prompt}]
 
     while True:
         # Get user input
@@ -70,7 +91,7 @@ def chat(name_or_path: Optional[str] = None):
             break
 
         if user_input.lower() == "clear":
-            messages = [{"role": "system", "content": SYSTEM_PROMPT}]
+            messages = [{"role": "system", "content": system_prompt}]
             print("\n[Conversation cleared]\n")
             continue
 
@@ -107,13 +128,16 @@ def chat(name_or_path: Optional[str] = None):
         print(f"\nLant: {assistant_message['content']}\n")
 
 
-def single_query(question: str, name_or_path: Optional[str] = None) -> str:
+def single_query(
+    question: str, name_or_path: Optional[str] = None, knowledge_mode: bool = False
+) -> str:
     """
     Ask a single question and get a response.
 
     Args:
         question: The question to ask
         name_or_path: Model alias or tinker:// URI. If None, uses default.
+        knowledge_mode: If True, use knowledge model and prompt.
 
     Returns:
         The model's response as a string
@@ -121,12 +145,20 @@ def single_query(question: str, name_or_path: Optional[str] = None) -> str:
     if not TINKER_AVAILABLE:
         return "Error: Tinker not available. Install with: pip install tinker tinker-cookbook"
 
+    # Select model and prompt based on mode
+    if knowledge_mode:
+        model_path = name_or_path or KNOWLEDGE_MODEL_PATH
+        system_prompt = KNOWLEDGE_SYSTEM_PROMPT
+    else:
+        model_path = name_or_path
+        system_prompt = SYSTEM_PROMPT
+
     from lantbot.inference.model_loader import load_model
 
-    sampling_client, tokenizer = load_model(name_or_path, backend="tinker")
+    sampling_client, tokenizer = load_model(model_path, backend="tinker")
 
     messages = [
-        {"role": "system", "content": SYSTEM_PROMPT},
+        {"role": "system", "content": system_prompt},
         {"role": "user", "content": question},
     ]
     renderer = renderers.get_renderer(name="llama3", tokenizer=tokenizer)
@@ -164,15 +196,32 @@ def main():
     if env_file.exists():
         load_dotenv(env_file)
 
-    if len(sys.argv) > 1:
+    # Parse arguments
+    parser = argparse.ArgumentParser(description="Chat with LantBot")
+    parser.add_argument(
+        "--knowledge", "-k",
+        action="store_true",
+        help="Use knowledge model (trained on publications) instead of style model"
+    )
+    parser.add_argument(
+        "question",
+        nargs="*",
+        help="Question to ask (if not provided, enters interactive mode)"
+    )
+
+    args = parser.parse_args()
+
+    if args.question:
         # Single question mode
-        question = " ".join(sys.argv[1:])
+        question = " ".join(args.question)
+        mode = "Knowledge" if args.knowledge else "Style"
+        print(f"[{mode} mode]")
         print(f"Question: {question}\n")
-        answer = single_query(question)
+        answer = single_query(question, knowledge_mode=args.knowledge)
         print(f"Lant: {answer}")
     else:
         # Interactive chat mode
-        chat()
+        chat(knowledge_mode=args.knowledge)
 
 
 if __name__ == "__main__":

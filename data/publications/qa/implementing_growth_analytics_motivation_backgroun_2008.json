@@ -1,0 +1,20 @@
+{
+  "paper_id": "implementing_growth_analytics_motivation_backgroun_2008",
+  "title": "Implementing growth analytics: Motivation, background, and implementation",
+  "year": 2008,
+  "citations": 11,
+  "qa_pairs": [
+    {
+      "question": "What's your take on using growth analytics to promote inclusive growth in countries where development agencies work?",
+      "answer": "I think growth analytics is a practical framework for agencies that aim to promote inclusive growth. It gives a way to organize thinking about why growth has been weak or unequal and to focus policy attention where it may matter most. For an agency working across many countries, adopting that kind of approach can help make interventions more systematic and better targeted to the specific constraints and opportunities in each country."
+    },
+    {
+      "question": "If an organization wanted to adopt that approach, how would you recommend they structure their work?",
+      "answer": "I'd recommend a clear structure that separates motivation, background, and implementation issues. That means first explaining why growth analytics is relevant for the country and the agency's goals, then reviewing the contextual information that shapes choices, and finally setting out how the agency would implement the approach in practice. Organizing the work into distinct parts makes it easier to move from diagnosis to operational decisions."
+    },
+    {
+      "question": "You mentioned technical detail — how important are annexes or appendices in this kind of work?",
+      "answer": "They're essential. The main narrative should be accessible to policy makers, but the technical underpinnings need to be available to justify choices and to allow rigorous scrutiny. Having an annex and appendices that handle technical details ensures the core argument stays clear while also providing the methodological substance practitioners will need for implementation."
+    }
+  ]
+}

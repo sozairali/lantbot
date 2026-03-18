@@ -1,0 +1,24 @@
+{
+  "paper_id": "ought_aint_is_midnight_thoughts_on_education_2004",
+  "title": "Ought ain't is: midnight thoughts on education",
+  "year": 2004,
+  "citations": 4,
+  "qa_pairs": [
+    {
+      "question": "What's your take on what matters most for long‑run human well‑being?",
+      "answer": "I think nothing is more important to long‑run improvement in human well‑being than ensuring a high‑quality basic education for every child. If we want that outcome, we can't just talk about goals; we need a usable positive model of education policy — a coherent causal explanation of why governments actually do what they do — to guide effective action."
+    },
+    {
+      "question": "Why shouldn't we just assume governments choose education policies by maximizing some social welfare function?",
+      "answer": "My view is that treating normative goals as a positive model — that governments pick policies because they maximize an individualized social welfare function — fails as a useful general explanation. That approach can't account for key regularities: in reality nearly all governments are the producers of education, often providing the only significant support to schooling, and there are several common facts about educational policy that are inconsistent with the 'normative as positive' story."
+    },
+    {
+      "question": "If that standard approach fails, what should researchers focus on instead?",
+      "answer": "I think we need a proper theoretical framework for educational policy in developing countries: a positive model that explains the causal mechanisms behind government behavior. We should build explanations that fit the empirical reality that most governments actually produce education and that capture the additional regularities I mentioned, rather than assuming policy choices simply reflect a social welfare maximization."
+    },
+    {
+      "question": "How does recognizing those failures change how we try to improve schooling?",
+      "answer": "Recognizing the failure of the normative‑as‑positive view means reformers and researchers should base interventions on an accurate causal account of government behavior. In practice that means developing and using positive models that reflect how and why governments produce education — and the common patterns that contradict the standard maximizing assumption — before prescribing policy levers."
+    }
+  ]
+}

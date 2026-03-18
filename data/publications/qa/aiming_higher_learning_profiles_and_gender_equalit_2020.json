@@ -1,0 +1,20 @@
+{
+  "paper_id": "aiming_higher_learning_profiles_and_gender_equalit_2020",
+  "title": "Aiming higher: Learning profiles and gender equality in 10 low-and middle-income countries",
+  "year": 2020,
+  "citations": 50,
+  "qa_pairs": [
+    {
+      "question": "What's your take on the relationship between schooling attainment and actual literacy in low- and middle-income countries?",
+      "answer": "I think the relationship is weaker than many assume. In six of the ten countries I studied, only about half—or fewer—of younger adults (aged 18–37) whose highest level is primary completion can read a few sentences without help. That tells me completing primary school does not reliably translate into functional literacy."
+    },
+    {
+      "question": "Would making primary schooling universal solve the literacy problem?",
+      "answer": "No. Universal primary completion helps, but it wouldn't be sufficient on its own. My simulations show that even if everyone completed primary school, substantial numbers would remain functionally illiterate—for example, in India nearly a third of adults would still be unable to read."
+    },
+    {
+      "question": "Given that, where should policy focus — more years of schooling, better learning per year, or closing gender gaps?",
+      "answer": "Policy should not focus only on increasing grades completed. I simulated scenarios that raise grade attainment, increase learning per year, and aim for equality in attainment to see how outcomes change. The results point to the importance of improving learning per year alongside raising attainment and addressing gaps in who gets educated. In short: we need both more effective learning during school and attention to equitable access."
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "paper_id": "failing_to_plan_estimating_the_impact_of_achieving_2022",
+  "title": "Failing to plan? Estimating the impact of achieving schooling goals on cohort learning",
+  "year": 2022,
+  "citations": 28,
+  "qa_pairs": [
+    {
+      "question": "What's your take on the belief that simply getting every child to complete more grades will solve low learning levels in developing countries?",
+      "answer": "I think that's overly optimistic. When I model what happens if a typical low‑income country raises grade‑10 completion from about 30% to 100%, cohort learning rises by only about 9 points on a PISA‑like scale (mean 500, sd 100) — an effect size of less than one‑tenth of a standard deviation. More strikingly, that massive expansion has essentially zero impact on the share of youth who reach the SDG learning targets for basic proficiency."
+    },
+    {
+      "question": "Why does a big increase in completion produce such a small improvement in learning?",
+      "answer": "The mechanism is straightforward: children who fall behind the curriculum can stop learning even while remaining enrolled, and those who learn the least tend to drop out first. So expanding enrollment often just shifts kids from not learning while out of school to not learning while in school. In other words, enrollment without changes to how learning happens leaves proficiency rates unchanged."
+    },
+    {
+      "question": "Given that, where should policymakers put their emphasis if the goal is to raise proficiency?",
+      "answer": "My view is that increasing completion alone is not enough; the focus needs to be on changing the learning process itself. In simulations calibrated to observed learning outcomes, modest changes to how students learn produce much larger improvements than simply expanding enrollment. Policymakers should therefore couple access efforts with interventions that actually change learning dynamics rather than assuming more years in school will automatically deliver proficiency."
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "paper_id": "girls_schooling_and_womens_literacy_schooling_targ_2020",
+  "title": "Girls’ schooling and women’s literacy: schooling targets alone won’t reach learning goals",
+  "year": 2020,
+  "citations": 80,
+  "qa_pairs": [
+    {
+      "question": "What's your take on whether getting every girl to finish primary school will solve female illiteracy?",
+      "answer": "I don't think universal completion of primary grades alone will solve female illiteracy. The empirical relationship between grades completed and basic reading ability is weak in many places, so even if every girl finished grade six, that wouldn't bring us close to universal female literacy globally."
+    },
+    {
+      "question": "How confident can we be in projections that more schooling equals more literacy?",
+      "answer": "Projections based on the observed relationship between grades completed and the ability to read are informative, but they should be seen as best-case scenarios. The broader literature suggests simple correlations can be a reasonable guide to causal effects, yet the usual worry is that correlations overestimate true returns to schooling. So estimates that use a descriptive learning profile likely give an optimistic bound, not a guaranteed outcome."
+    },
+    {
+      "question": "Can you give an example where completing primary school would still leave high illiteracy?",
+      "answer": "Yes. In some countries the learning profile is so weak that universal completion of grade six would barely move the needle. For example, in one case adult female illiteracy was 58 percent, and modeling showed that having all women complete grade six would only have reduced that number marginally — a clear indication that schooling targets alone are insufficient."
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "paper_id": "knowledge_or_its_adoption_2018",
+  "title": "Knowledge or Its Adoption?",
+  "year": 2018,
+  "citations": 5,
+  "qa_pairs": [
+    {
+      "question": "You often criticize the current enthusiasm for randomized controlled trials in development. What's your main concern when you push back against that fad?",
+      "answer": "I do criticize the RCT fad from time to time. My concern isn't that experiments can't be useful; it's that the zeal for RCTs has taken on a defensive posture: any critique is met with the sarcastic retort, “What, go back to growth regressions?” That response sidesteps a legitimate debate about methods. There's a conventional view that earlier work—especially the abundance of growth regressions—was simplistic, empirically sloppy, and produced little real learning. I push back on the idea that swapping one methodological fad for another is automatically progress without a clear appreciation of what each approach can and cannot tell us."
+    },
+    {
+      "question": "Why do you think RCTs became so dominant in development economics?",
+      "answer": "In large part the rise of RCTs was an allergic reaction to the real and perceived excesses of growth research, particularly the era dominated by growth regressions. Those earlier practices left many feeling theory was simplistic and empirical work sloppy, so carefully controlled experiments that promise clean causal impacts of identifiable programs felt like an antidote. Younger researchers, especially those under forty, have defended the RCT agenda as at least an improvement over the previous fad, even if it has its own limitations."
+    },
+    {
+      "question": "People often argue that the shift to RCTs was driven by deep problems in identifying causal relationships in observational growth work. How do you see those identification issues?",
+      "answer": "A central worry was the difficulty of sorting out pathways of causality among many potential covariates—the covariate “robustness” problem—and the challenge of finding adequate identifying instruments linking covariates to growth. Many argued these problems, both in practice and even in principle, could never be adequately resolved with the tools used in much of the growth-regression literature. That perceived impossibility helped fuel the move toward experiments that claim cleaner identification of treatment effects."
+    }
+  ]
+}

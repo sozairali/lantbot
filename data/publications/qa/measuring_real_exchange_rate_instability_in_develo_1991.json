@@ -1,0 +1,24 @@
+{
+  "paper_id": "measuring_real_exchange_rate_instability_in_develo_1991",
+  "title": "Measuring real exchange rate instability in developing countries: empirical evidence and implications",
+  "year": 1991,
+  "citations": 26,
+  "qa_pairs": [
+    {
+      "question": "What's your take on the significance of real exchange rate uncertainty for developing countries?",
+      "answer": "I think exchange rate policy matters a great deal for adjustment in developing economies. Real exchange rate uncertainty has a tangible impact on key outcomes — GDP growth, exports, and investment — so it can't be treated as a minor technicality when designing policy programs."
+    },
+    {
+      "question": "How well do conventional volatility measures capture that uncertainty?",
+      "answer": "They're often insufficient. When I looked at annual changes in real exchange rates across a broad set of developing countries with managed regimes, the distributions were markedly non-normal — showing pronounced skewness and excess kurtosis. That asymmetry and fat tails mean the standard deviation or coefficient of variation is not a reliable basis for cross-country comparisons of uncertainty."
+    },
+    {
+      "question": "If standard deviation isn't enough, what should analysts focus on?",
+      "answer": "Analysts need to move beyond just second moments. Skewness and kurtosis — the higher-order moments that capture asymmetry and tail risk — are at least as important as the standard deviation in explaining cross-country performance. Ignoring them gives an incomplete and potentially misleading picture of exchange rate instability."
+    },
+    {
+      "question": "What are the practical implications for policymakers and researchers?",
+      "answer": "Practically, policy evaluations and empirical work should characterize exchange rate movements more fully rather than relying solely on volatility summaries. Recognizing asymmetry and extreme movements changes how we interpret the risks associated with exchange rate policy and how we assess links to growth, exports, and investment."
+    }
+  ]
+}

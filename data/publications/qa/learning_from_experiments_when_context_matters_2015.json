@@ -1,0 +1,24 @@
+{
+  "paper_id": "learning_from_experiments_when_context_matters_2015",
+  "title": "Learning from experiments when context matters",
+  "year": 2015,
+  "citations": 171,
+  "qa_pairs": [
+    {
+      "question": "What's your take on the trade-off between experimental and non-experimental evidence when a policymaker cares about an existing program?",
+      "answer": "I think policymakers face a real trade-off between internal and external validity. Experimental estimates are attractive because they're unbiased in the context where they were run, but they often don't generalize to other contexts. Observational estimates can be biased, but when they're generated within the same context as the policy decision they may be more relevant. So the choice is between potentially biased but context-specific information and unbiased but context-limited experimental evidence."
+    },
+    {
+      "question": "How does that trade-off play out for common development policies like microcredit, migration, or education interventions?",
+      "answer": "I looked at several of those interventions and compared the options empirically. Using mean-squared error as the metric, I found that non-experimental evidence produced within the same context tended to outperform experimental evidence drawn from a different context. That suggests context-specific observational work can be valuable for these kinds of policies."
+    },
+    {
+      "question": "If we run more experimental replications across different settings, does that overturn the advantage of within-context observational evidence?",
+      "answer": "Replication does erode the advantage: as you accumulate experimental replications across contexts, the benefit of having within-context non-experimental estimates declines. But importantly, the advantage may not fully disappear even with replication. So replication helps, but it isn't guaranteed to make external experimental evidence uniformly superior."
+    },
+    {
+      "question": "What should policymakers take away from this trade-off?",
+      "answer": "Policymakers should recognize that there's no one-size-fits-all answer. Context matters: non-experimental evidence gathered in the same setting can outperform experimental evidence from elsewhere when judged by mean-squared error. At the same time, building a body of experimental replications can reduce that advantage, so investing in replication is useful — but it might not completely substitute for careful local analysis. I also lay out reasons why these patterns are broadly relevant to policy evaluation."
+    }
+  ]
+}

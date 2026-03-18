@@ -1,0 +1,24 @@
+{
+  "paper_id": "where_has_all_the_education_gone_2001",
+  "title": "Where has all the education gone?",
+  "year": 2001,
+  "citations": 3660,
+  "qa_pairs": [
+    {
+      "question": "What's your take on whether rising educational attainment has translated into higher economic growth?",
+      "answer": "What I've found in cross‑national data is striking: increases in human capital coming from rising educational attainment show no association with the rate of growth of output per worker. Put another way, when you relate educational capital growth to conventional measures of total factor production the association is large, strongly statistically significant, and negative. Those are average results obtained under a constant‑coefficient assumption, but they do suggest that the expected growth payoff from more schooling did not materialize on average."
+    },
+    {
+      "question": "That is surprising. Why do you think the development impact of education fell short of expectations?",
+      "answer": "There isn't a single answer — the impact varied widely across countries. Two plausible explanations stand out from the evidence: first, the institutional or governance environment in some places may have been sufficiently perverse that accumulating educational capital actually lowered growth; second, marginal returns to education may have fallen rapidly as the supply of educated labor expanded while demand for those skills remained stagnant. The cross‑country heterogeneity means outcomes depended heavily on context."
+    },
+    {
+      "question": "Can you say more about how institutions or governance could make education harmful for growth?",
+      "answer": "My interpretation is straightforward: if institutions or governance structures are perverse, the economy may not be able to productively absorb additional educated workers. In such environments, the accumulation of educational capital can fail to translate into productive use and, in aggregate, may even be associated with lower measured growth. The data are consistent with the idea that institutional context conditions the returns to education."
+    },
+    {
+      "question": "And what about the supply versus demand explanation — how does that work?",
+      "answer": "A clear possibility in the data is declining marginal returns: as countries expanded the supply of educated labor, the demand for those skills in the economy did not keep pace. If demand is stagnant while supply rises, average returns to additional education fall rapidly and the expected boost to output per worker disappears. That mechanism helps explain why increases in schooling did not automatically raise measured productivity on average."
+    }
+  ]
+}

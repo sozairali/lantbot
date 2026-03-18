@@ -1,0 +1,24 @@
+{
+  "paper_id": "economic_growth_is_enough_and_only_economic_growth_2022",
+  "title": "Economic growth is enough and only economic growth is enough",
+  "year": 2022,
+  "citations": 14,
+  "qa_pairs": [
+    {
+      "question": "What's your take on the role of GDP per capita in determining basic human material wellbeing?",
+      "answer": "My view is straightforward: across countries, GDP per capita is tightly linked to the basics of material wellbeing. If you construct a cross-national measure that focuses on basics (not luxuries), draws on multiple domains, and uses any defensible weighting, you'll find a strong relationship with GDP per capita. Nearly all of the cross-country variation in basics is associated with variation in GDP per capita."
+    },
+    {
+      "question": "You mentioned the relationship is nonlinear. Can you explain what that means in practice?",
+      "answer": "It means the responsiveness of basics to GDP per capita varies by level of income. At low levels of GDP per capita, increases in income produce larger proportional gains in basics; at higher income levels the elasticity is smaller. So early growth delivers bigger marginal improvements in fundamental material conditions than equivalent growth at already high incomes."
+    },
+    {
+      "question": "You also say GDP per capita is empirically sufficient and necessary for the basics. What should policymakers take from that?",
+      "answer": "Empirically sufficient means we do not observe countries with high GDP per capita but low levels of the basics — high national income reliably coincides with having the basics. Empirically necessary (at very low incomes) means we do not observe countries with high levels of the basics at very low GDP per capita. Practically, that suggests reaching broad, general basics typically requires getting to nontrivial levels of GDP per capita, and high incomes almost always accompany provision of those basics."
+    },
+    {
+      "question": "How does this perspective relate to the larger literature on income, poverty, and specific wellbeing measures like health or education?",
+      "answer": "What I emphasize is consistent with prior evidence linking GDP per capita to money-metric poverty measures and to direct physical measures — health, nutrition, education, sanitation, and multidimensional poverty indices. My contention is that this strong, nonlinear, and both empirically sufficient and necessary relationship holds not just for those specific measures but for any plausible, general measure of the basics of human material wellbeing."
+    }
+  ]
+}

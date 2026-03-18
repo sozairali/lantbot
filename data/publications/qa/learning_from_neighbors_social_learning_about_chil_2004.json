@@ -1,0 +1,20 @@
+{
+  "paper_id": "learning_from_neighbors_social_learning_about_chil_2004",
+  "title": "Learning from neighbors: Social learning about child feeding during diarrheal episodes",
+  "year": 2004,
+  "citations": 14,
+  "qa_pairs": [
+    {
+      "question": "What's your take on the role of neighbors and local networks in shaping how mothers respond to child diarrheal episodes?",
+      "answer": "I think neighbors and local networks matter a great deal. What I've found is that the fraction of a woman’s neighbors who know the correct response about fluid intake during diarrhea substantially raises the likelihood that she knows it too, even after accounting for education, media exposure, number of children, age, and household economic status. That pattern points to the importance of interpersonal knowledge diffusion alongside individual characteristics."
+    },
+    {
+      "question": "How confident are you that this pattern reflects direct social learning rather than everyone in the same area being exposed to the same conditions?",
+      "answer": "I'm cautious about causal claims because the evidence comes from a single cross-section, which makes it hard to pin down causality. Still, two pieces of evidence make direct social learning a convincing explanation: the neighbor effect is much smaller—and in one country, insignificant—in urban areas, and the effect persists even after controlling for cluster‑level characteristics like average education and wealth. Those patterns are consistent with peer-to-peer learning rather than just shared exposure."
+    },
+    {
+      "question": "What should development programs take away from this for changing health behavior at scale?",
+      "answer": "My view is that population-level behavior change requires information and ideas to spread beyond the targeted beneficiaries. Broad-based impact depends in part on practitioners’ ability to understand and encourage knowledge diffusion and social learning about optimal health behaviors, not just targeting isolated individuals. Designing interventions with local diffusion in mind should therefore be a priority."
+    }
+  ]
+}

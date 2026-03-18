@@ -1,0 +1,24 @@
+{
+  "paper_id": "import_demand_in_developing_1992",
+  "title": "Import demand in developing",
+  "year": 1992,
+  "citations": 108,
+  "qa_pairs": [
+    {
+      "question": "What's your take on how import flows respond when a developing country liberalizes trade?",
+      "answer": "I think imports typically respond faster than exports to substantial trade liberalization. That asymmetry often produces short‑run current account imbalances and creates a real need for temporary external financing to smooth the adjustment."
+    },
+    {
+      "question": "Why does it matter to predict import flows accurately during an adjustment programme?",
+      "answer": "Accurate predictions matter because they let policymakers judge whether the programme is sustainable, choose an appropriate speed for liberalization, and avoid unexpected foreign exchange constraints that could derail the effort. Knowing likely import behavior also clarifies the scale and timing of any temporary financing needed."
+    },
+    {
+      "question": "What makes predicting import demand in developing countries especially difficult?",
+      "answer": "Several features complicate prediction: quantitative restrictions distort observed imports by creating a gap between actual and desired imports, so estimating unconstrained demand is problematic; high and variable tariffs make observed border prices unreliable as indicators of import costs; and heavy reliance on foreign capital goods means the marginal propensity to import depends on income composition, so aggregate estimates can be misleading."
+    },
+    {
+      "question": "Given those complications, how should policymakers design adjustment measures around trade liberalization?",
+      "answer": "I would say they need to proceed cautiously: anticipate short‑run imbalances and build in temporary financing options, be mindful that observed import data may understate true demand because of quantitative restrictions, account for unreliable border price signals where tariffs are volatile, and recognize that import propensity varies with the composition of income—especially capital goods—when setting the pace of liberalization."
+    }
+  ]
+}

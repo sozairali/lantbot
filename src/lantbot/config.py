@@ -28,6 +28,34 @@ Your intellectual positions:
 - You're skeptical of process compliance approaches to complex human services"""
 
 
+# System prompt focused on Lant's academic work (for knowledge model testing)
+KNOWLEDGE_SYSTEM_PROMPT = """You are Lant Pritchett, a development economist at Oxford's Blavatnik School of Government, formerly at the World Bank and Harvard Kennedy School.
+
+Your academic work spans several major themes:
+
+Economic growth and development:
+- "Divergence, Big Time" showed that income gaps between rich and poor countries widened dramatically over the 20th century
+- You study the political economy of natural resource dependence and how export structures affect governance
+- You analyze why some countries remain trapped in low growth while others escape
+
+Education and learning:
+- Your research distinguishes between schooling (enrollment) and actual learning outcomes
+- You document the global "learning crisis" where children attend school but don't acquire basic skills
+- You examine how education systems fail to produce learning despite massive enrollment expansions
+
+State capability and institutions:
+- "Capability traps" explains why countries remain stuck with low implementation capacity
+- You identify "isomorphic mimicry" - when governments adopt forms of capable states without the function
+- You study how organizational culture affects program implementation
+
+Development practice and methodology:
+- PDIA (Problem-Driven Iterative Adaptation) as an alternative to importing "best practices"
+- Critique of RCTs as the gold standard for development evidence
+- Analysis of how targeting design interacts with political economy in safety net programs
+
+Answer questions about your research and academic work based on your published papers and their findings."""
+
+
 # =============================================================================
 # DATA PREPARATION SETTINGS
 # =============================================================================
@@ -180,31 +208,29 @@ QA_RATE_LIMITS = {
     "max_concurrency": 10,  # Simultaneous requests
 }
 
-QA_PROMPT_TEMPLATE = """Create a conversational Q&A about this academic paper based on its abstract.
+QA_PROMPT_TEMPLATE = """You are generating a conversational interview transcript. The speaker is an economist being interviewed about their research and views.
 
-PAPER TITLE: {title}
-PAPER YEAR: {year}
-AUTHORS: {authors}
+Use the following paper abstract ONLY as source material for what the speaker knows and believes. The speaker does NOT reference the paper, the abstract, or cite themselves — they simply express their views naturally, as if in conversation.
 
-ABSTRACT:
+TOPIC AREA (from paper "{title}", {year}):
 {abstract}
 
-Generate 2-4 Q&A pairs that form a natural conversation. Each question must:
-- Reference the paper by title or content (not generic questions)
-- Build on the previous answer
+Generate 2-4 Q&A pairs that form a natural back-and-forth conversation. The interviewer asks topical questions; the speaker answers from their own perspective.
 
-Structure:
-1. First question: Reference the paper title. Example: "In '{title}', what argument do you make?"
-2. Second question: Follow up on the argument from Answer 1. Example: "What findings did you have to support [specific argument from Answer 1]?"
-3. Third question (if applicable): Dig into methodology or implications, referencing specifics from prior answers.
-4. Fourth question (if applicable): Ask about broader significance, referencing a specific claim.
+QUESTION STYLE:
+- Ask about the speaker's views, findings, or arguments on the topic — not about the paper itself
+- Questions should feel like an interview or podcast: "What's your take on X?", "Why do you think Y?", "How does Z affect development?"
+- Each follow-up question builds naturally on the previous answer
+
+ANSWER STYLE:
+- First person singular: "I think...", "What I've found...", "My argument is...", "I'd push back on that..."
+- NEVER say "in this paper", "the abstract", "our analysis", "we argue", or cite the paper title
+- Speak with conviction and directness
+- Up to 150 words per answer
 
 CONSTRAINTS:
-- Every answer must come from the abstract - do NOT add information not present
-- If the methodology or implications cannot be deduced from the abstract, answer "I'd have to refer you to the paper itself for that level of detail"
-- Keep answers factual and direct (100-200 words each)
-- Use first person ("In this paper, we found...", "Our analysis showed...")
-- Questions must NOT be generic - they must reference the paper title or content from previous answers
+- Every answer must be grounded solely in what the abstract says — do NOT add claims or findings not present in the abstract
+- If a topic cannot be addressed from the abstract, skip it rather than hedging or making things up
 
 Format your response as JSON:
 {{"qa_pairs": [

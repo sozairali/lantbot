@@ -1,0 +1,24 @@
+{
+  "paper_id": "estimating_incomeexpenditure_differences_across_po_2013",
+  "title": "Estimating Income/Expenditure Differences Across Populations: New Fun with Old Engel's Law",
+  "year": 2013,
+  "citations": 31,
+  "qa_pairs": [
+    {
+      "question": "When people try to compare living standards across countries, what's your take on the biggest challenge?",
+      "answer": "I think the central problem is that consumers face very different consumption possibilities and prices across markets. That makes converting incomes or expenditures into truly comparable purchasing-power units extremely difficult. Simple currency conversions or even standard PPP adjustments can miss how different price structures shape what a household can actually buy."
+    },
+    {
+      "question": "You've suggested a simpler way to supplement those conversions. How does that work in plain terms?",
+      "answer": "My approach is to exploit Engel's law: the share of food in total consumption declines predictably as incomes rise. By inverting that relationship I estimate how much larger expenditures would have to be in one market before a household would exhibit the same food share as a household in another market. Intuitively, I ask how much higher expenditures would have to be for a poorer-market household to match the food share of a richer-market household."
+    },
+    {
+      "question": "If you apply that method, what does it reveal about gaps between developing-country households and even poor households in the OECD?",
+      "answer": "What I find is stark: using the Engel-based ratio, the typical (median) household in a developing country would need to increase consumption about five- to ten-fold to reach the level of a household at the poverty line in an OECD country. And even the so-called 'rich of the poor'—the 90th or 95th percentile in developing countries—still have food shares substantially higher than the 'poor of the rich.'"
+    },
+    {
+      "question": "Why should we trust this Engel-based supplement instead of relying solely on existing PPP measures?",
+      "answer": "There are two reasons I find it credible: the Working-Lesser Engel coefficient estimates are strikingly stable across time and space, and measures of consumption expenditure and food shares are widely available. That stability and data availability make the Engel-based ratio a useful, robust supplement to standard purchasing-power adjustments rather than a replacement."
+    }
+  ]
+}

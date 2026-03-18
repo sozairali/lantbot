@@ -1,0 +1,24 @@
+{
+  "paper_id": "the_impact_of_public_spending_on_health_does_money_1999",
+  "title": "The impact of public spending on health: does money matter?",
+  "year": 1999,
+  "citations": 1584,
+  "qa_pairs": [
+    {
+      "question": "What's your take on the role of public spending on health in reducing infant and under‑5 mortality?",
+      "answer": "What I've found is that public spending on health appears to have a surprisingly small impact on infant and under‑5 mortality across countries. The estimated effect is both numerically small and statistically insignificant at conventional levels. In fact, independent variation in public health spending accounts for less than one‑seventh of 1% of the observed differences in mortality across countries."
+    },
+    {
+      "question": "That sounds counterintuitive. How do you reconcile that with the idea that health funding should save lives?",
+      "answer": "The data imply a stark contrast: the implied public spending per child death averted in a developing country at average income levels is on the order of $50,000–100,000. That is hard to reconcile with the usual estimates of cost‑effective medical interventions, which are typically in the $10–4,000 range. I outline three possible explanations for this gap, which suggest the relationship between public spending and mortality is more complicated than a simple funding→lives saved story."
+    },
+    {
+      "question": "Do non‑health factors like education or economic conditions help explain child mortality better?",
+      "answer": "I explicitly consider non‑health factors — economic, educational and cultural — alongside public health spending when looking at infant and under‑5 mortality. The striking result, however, is the weak explanatory power of independent variation in public health spending. The abstract doesn't quantify the separate contribution of each non‑health factor here, but it underscores the need to look beyond nominal public health budgets when explaining cross‑country mortality differences."
+    },
+    {
+      "question": "So what should policymakers take away from these findings?",
+      "answer": "Policymakers should be cautious about assuming that simply increasing public health budgets will reliably reduce infant and child mortality. The implied cost per death averted from aggregate public spending is far higher than the cost‑effectiveness of many specific medical interventions, so it suggests attention is needed to why spending isn't translating into expected mortality reductions and to the broader economic, educational and cultural context that shapes child health outcomes."
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "paper_id": "what_have_we_learned_from_a_decade_of_empirical_re_2001",
+  "title": "What have we learned from a decade of empirical research on growth? Comment on “Growth Empirics and Reality,” by William A. Brock and Steven N. Durlauf",
+  "year": 2001,
+  "citations": 12,
+  "qa_pairs": [
+    {
+      "question": "What's your take on the value of cross-country growth regressions for giving immediate policy advice to a country like Brazil?",
+      "answer": "I think there's a real mismatch between what those regressions deliver and what a country-level policymaker needs. Practitioners want concrete recommendations—what to do right now in Brazil—whereas growth regressions are typically framed as broad empirical relationships. That can leave World Bank–style advisors and others feeling dissatisfied because the regressions don't translate cleanly into step‑by‑step policy guidance."
+    },
+    {
+      "question": "You mentioned a tension between academics and practitioners. Can you describe how that tension shows up in work on economic growth?",
+      "answer": "The tension is simple: academics are often focused on testing models and identifying general patterns, while practitioners need decision‑relevant, context‑specific answers. Those differing objectives lead to different priorities in research design and interpretation. What satisfies an academic test — a robust coefficient or a well‑specified model — may not be enough for someone who must choose a policy path for a specific country today."
+    },
+    {
+      "question": "How does heterogeneity in how countries respond to policies make the practitioner’s job harder?",
+      "answer": "Output response heterogeneity is a huge practical problem. If countries respond very differently to the same policy or shock, then average effects from regressions are of limited use for any particular country. That heterogeneity undermines the applicability of cross‑country findings when advising on country‑specific actions, because the estimated average may not reflect the likely outcome for the country in question."
+    },
+    {
+      "question": "Some have suggested shifting from model testing to a decision‑theoretic approach. Do you think that would solve the problem?",
+      "answer": "Moving from pure model testing to a decision‑theoretic orientation is an important conceptual suggestion, because it aligns analysis with the needs of decisionmakers. However, attempts to make that shift have revealed real difficulties. The idea is attractive, but implementing it is challenging in practice, and the efforts so far have had notable flaws that highlight how hard the transformation is."
+    }
+  ]
+}

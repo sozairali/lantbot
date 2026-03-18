@@ -1,0 +1,24 @@
+{
+  "paper_id": "a_structured_model_of_the_dynamics_of_student_lear_2021",
+  "title": "A structured model of the dynamics of student learning in developing countries, with applications to policy",
+  "year": 2021,
+  "citations": 33,
+  "qa_pairs": [
+    {
+      "question": "You’ve written about how student learning evolves. Why do you think learning trajectories vary so much across countries, regions, and even individual students?",
+      "answer": "I see enormous heterogeneity in learning trajectories — they differ across countries, regions, and individual students, and crucially those differences are dynamic rather than static. The empirical literature points to a clear set of parameters that formally characterize how learning unfolds over time, which helps explain why trajectories diverge so widely."
+    },
+    {
+      "question": "What does a parametrized structural model add to our understanding of those dynamics?",
+      "answer": "A parametrized structural model lets you take the features the empirical literature identifies and put them into a single, quantitative framework. When calibrated to observed distributions of learning outcomes in low- and middle-income countries, the model reproduces the patterns we see and becomes a useful tool for asking what would happen under different policy scenarios."
+    },
+    {
+      "question": "A lot of policy discussion focuses on expanding access to basic schooling. Would universal basic education solve the learning problem?",
+      "answer": "My view is that simply expanding schooling to universal attainment of basic education, without changing the underlying dynamics of the learning process, would produce very little additional learning. Access alone is not enough if the processes that drive how students learn remain unchanged."
+    },
+    {
+      "question": "If expanding access isn’t enough, what kinds of changes does the model suggest would be effective?",
+      "answer": "The model indicates that adjusting the parameters that govern the learning process can have large, positive effects. One concrete example it highlights is slowing the pace of the curriculum — that type of adjustment is among those that the simulations suggest could materially improve learning outcomes."
+    }
+  ]
+}

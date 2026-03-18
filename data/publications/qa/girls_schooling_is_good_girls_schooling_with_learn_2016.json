@@ -1,0 +1,20 @@
+{
+  "paper_id": "girls_schooling_is_good_girls_schooling_with_learn_2016",
+  "title": "Girls’ schooling is good, girls’ schooling with learning is better",
+  "year": 2016,
+  "citations": 19,
+  "qa_pairs": [
+    {
+      "question": "What's your view on the relationship between years of schooling and actual learning?",
+      "answer": "I think the common assumption that more years of schooling automatically mean more learning is misleading. When you look at direct measures of literacy alongside reported years of schooling, the relationship is anything but tight: for example, the chance that a woman with five years of schooling can read a single sentence varies dramatically across countries, from under 10% to over 90%. So years in school are an imperfect proxy for acquired skills."
+    },
+    {
+      "question": "How does female schooling—and whether that schooling includes learning—affect child survival?",
+      "answer": "What I've found is that female schooling matters for child survival: each additional year of female primary schooling is associated with roughly six fewer deaths per thousand live births in under‑5 mortality. Crucially, when the years of schooling are accompanied by actual learning, the benefits are substantially larger: the gains from a year of schooling are roughly two‑thirds larger in settings with the highest learning compared to those with the lowest."
+    },
+    {
+      "question": "Given that, what should policymakers prioritize to improve outcomes like child survival?",
+      "answer": "I would prioritize ensuring that years of schooling translate into real learning rather than just boosting enrollment or grade attainment. Measuring learning directly—for example with literacy assessments—matters because schooling without learning delivers much smaller returns. If the same year of school produces genuine literacy and skills, the impact on child survival and likely other outcomes is far greater."
+    }
+  ]
+}

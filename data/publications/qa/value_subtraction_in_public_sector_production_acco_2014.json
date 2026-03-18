@@ -1,0 +1,24 @@
+{
+  "paper_id": "value_subtraction_in_public_sector_production_acco_2014",
+  "title": "Value subtraction in public sector production: Accounting versus economic cost of primary schooling in India",
+  "year": 2014,
+  "citations": 31,
+  "qa_pairs": [
+    {
+      "question": "What's your take on the cost differences between government and private elementary schools in India?",
+      "answer": "I find the accounting gap striking: in the median state in 2011/12 a government school pupil cost about Rs. 14,615 per year while a private school pupil cost about Rs. 5,961. So, educating a child in a government school costs more than twice as much as in a private school — a per‑child gap of roughly Rs. 7,906."
+    },
+    {
+      "question": "How large are the fiscal implications when you aggregate those per‑student differences?",
+      "answer": "When you aggregate the state‑by‑state accounting gaps across all children enrolled in government elementary schools the excess public cost comes to about Rs. 50,000 crores annually — roughly 6 percent of GDP. I regard that as a staggering figure, and it still doesn't incorporate differences in learning outcomes between the sectors."
+    },
+    {
+      "question": "You mentioned learning differences — how do you fold learning into the cost comparison?",
+      "answer": "I combine the accounting cost gap with a money‑metric estimate of the cost of lower learning achievement to produce a single inefficiency measure. Concretely, it’s the cost at which government schools, given their current efficacy in producing learning, would be predicted to reach the learning levels seen in the private sector. That adds an economic‑cost dimension beyond raw accounting numbers."
+    },
+    {
+      "question": "Putting those pieces together, what does this tell you about public sector production in elementary schooling?",
+      "answer": "My conclusion is that simply comparing accounting expenditures misses a key point: government schools are not only spending more per child but, given observed learning differentials, are also economically inefficient relative to private schools. You need an economic‑cost perspective that combines excess spending and the money‑metric cost of lower learning to capture the true shortfall."
+    }
+  ]
+}

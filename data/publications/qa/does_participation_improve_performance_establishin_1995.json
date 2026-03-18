@@ -1,0 +1,24 @@
+{
+  "paper_id": "does_participation_improve_performance_establishin_1995",
+  "title": "Does participation improve performance? Establishing causality with subjective data",
+  "year": 1995,
+  "citations": 549,
+  "qa_pairs": [
+    {
+      "question": "What's your take on whether beneficiary participation actually improves project outcomes in rural water projects?",
+      "answer": "I am convinced that increasing beneficiary participation directly leads to better project outcomes. The evidence from a broad set of rural water projects shows strong statistical relationships consistent with a causal effect: projects with greater participation by beneficiaries tend to perform noticeably better."
+    },
+    {
+      "question": "Critics often say participation is hard to measure because surveys and interviews are subjective. How do you respond to that concern?",
+      "answer": "I don't accept the idea that subjectivity automatically invalidates measurement. Subjective data can yield valid, cardinal measures of participation that are appropriate for statistical analysis. If constructed carefully, these measures can capture meaningful variation across projects and be used in rigorous tests."
+    },
+    {
+      "question": "Could biases like halo effects be driving the positive link between participation and performance?",
+      "answer": "Halo effects are a real concern, but they don't seem to explain away the relationship here. The evidence suggests halo-induced upward bias in measurements of participation or project performance is not strong enough to account for the observed effects."
+    },
+    {
+      "question": "How confident are you that the relationship isn't just reverse causation—better projects attracting more participation?",
+      "answer": "I'm fairly confident it's not just reverse causation. I rely on multiple strategies to address that concern: estimation using instrumental variables, examining the timing of projects, and documenting case studies. Taken together, these approaches support a cause–effect relation running from greater participation to better performance."
+    }
+  ]
+}

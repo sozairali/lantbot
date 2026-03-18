@@ -1,0 +1,24 @@
+{
+  "paper_id": "womens_education_may_be_even_better_than_we_though_2022",
+  "title": "Women’s education may be even better than we thought: Estimating the gains from education when schooling ain’t learning",
+  "year": 2022,
+  "citations": 22,
+  "qa_pairs": [
+    {
+      "question": "What's your take on the importance of women's education for development outcomes?",
+      "answer": "I think women's basic education — not just years of schooling but actual acquisition of literacy — is an even stronger investment in development than people commonly acknowledge. When you look at outcomes like fertility, child mortality, women's empowerment, and financial practices, the association with women's education that includes learning is substantially larger than the usual schooling-only estimates."
+    },
+    {
+      "question": "Why do the usual estimates of the returns to schooling understate those benefits?",
+      "answer": "There are two key problems. First, typical measures of years of schooling can't separate schooling that actually produces learning from schooling that doesn't. Second, measurement error attenuates estimated associations. Together these issues lead standard estimates to understate the links between education and life outcomes."
+    },
+    {
+      "question": "How much bigger are the associations when you account for literacy and correct for measurement error?",
+      "answer": "Much bigger — roughly three to five times larger. For example, a country-aggregated estimate of the association between primary schooling and women's empowerment is about 0.15 standard deviations when schooling alone is used, but when you look at women with primary schooling who are literate and correct for attenuation bias, the association rises to about 0.68 standard deviations — roughly 4.6 times larger. Similar magnitudes show up for child mortality, fertility, empowerment, and positive financial practices."
+    },
+    {
+      "question": "What broader conceptual point do you draw from these findings?",
+      "answer": "It highlights that we need to think carefully about the causal pathway: schooling matters primarily to the extent it generates real learning. Measurement of learning — not just attendance or years — and correcting for measurement error are crucial if we want accurate assessments of education's impact on development outcomes."
+    }
+  ]
+}

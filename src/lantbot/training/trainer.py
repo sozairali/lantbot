@@ -486,9 +486,7 @@ def main():
 
 
 def train_stage2_main():
-    """Stage 2 training: Add knowledge from publications to tone-trained model."""
-    from lantbot.inference.model_loader import get_model_info
-
+    """Knowledge LoRA training: independent LoRA on publications data, from base model."""
     project_root = get_project_root()
     env_file = project_root / ".env"
     pub_data = project_root / "data" / "publications" / "training_data.jsonl"
@@ -503,16 +501,6 @@ def train_stage2_main():
             "Run lantbot-generate-qa and lantbot-format-qa first."
         )
 
-    # Fail fast: get Stage 1 checkpoint from model registry
-    stage1_model = get_model_info("style-v1-weights")
-    if not stage1_model:
-        raise ValueError(
-            "Model 'style-v1-weights' not found in registry.\n"
-            "Register Stage 1 checkpoint first with: lantbot-models register"
-        )
-
-    checkpoint_path = stage1_model["path"]
-
     # Stage 2 config: lower LR, fewer epochs
     stage2_config = {
         **TRAINING_CONFIG,
@@ -522,18 +510,17 @@ def train_stage2_main():
     }
 
     print("=" * 60)
-    print("LantBot Stage 2 Fine-tuning (Publications)")
+    print("LantBot Knowledge LoRA Fine-tuning (Publications)")
     print("=" * 60)
-    print(f"Base checkpoint: style-v1-weights")
-    print(f"  Path: {checkpoint_path}")
-    print(f"Learning Rate: {stage2_config['learning_rate']} (lower to preserve tone)")
-    print(f"Epochs: {stage2_config['num_epochs']} (fewer - adding knowledge)")
+    print(f"Base model: {TRAINING_CONFIG['model_name']} (independent from style LoRA)")
+    print(f"Learning Rate: {stage2_config['learning_rate']}")
+    print(f"Epochs: {stage2_config['num_epochs']}")
     print(f"Training data: {pub_data}")
     print("=" * 60)
-    print("\nAdding Lant's academic ideas to his conversational tone")
+    print("\nTraining knowledge LoRA independently from base model")
     print("=" * 60 + "\n")
 
-    train(stage2_config, pub_data, from_checkpoint=checkpoint_path)
+    train(stage2_config, pub_data)
 
 
 if __name__ == "__main__":
