@@ -9,16 +9,12 @@ Usage:
 """
 
 import argparse
-import sys
 from typing import Optional
 
 from dotenv import load_dotenv
 
 from lantbot.config import SYSTEM_PROMPT, KNOWLEDGE_SYSTEM_PROMPT, SAMPLING_CONFIG
 from lantbot.utils.youtube import get_project_root
-
-# Model paths
-KNOWLEDGE_MODEL_PATH = "tinker://02c40f7e-20ed-57f7-bec5-91d877274191:train:0/sampler_weights/knowledge_v1_sampler"
 
 # Check if tinker is available
 TINKER_AVAILABLE = False
@@ -51,7 +47,7 @@ def chat(name_or_path: Optional[str] = None, knowledge_mode: bool = False):
 
     # Select model and prompt based on mode
     if knowledge_mode:
-        model_path = name_or_path or KNOWLEDGE_MODEL_PATH
+        model_path = name_or_path or "knowledge-v1"
         system_prompt = KNOWLEDGE_SYSTEM_PROMPT
         mode_name = "Knowledge"
     else:
@@ -147,7 +143,7 @@ def single_query(
 
     # Select model and prompt based on mode
     if knowledge_mode:
-        model_path = name_or_path or KNOWLEDGE_MODEL_PATH
+        model_path = name_or_path or "knowledge-v1"
         system_prompt = KNOWLEDGE_SYSTEM_PROMPT
     else:
         model_path = name_or_path
